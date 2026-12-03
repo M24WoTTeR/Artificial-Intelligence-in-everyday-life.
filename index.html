@@ -19,12 +19,14 @@
   --green:#34c759;--green-light:#e3f9ec;
 }
 [data-theme="dark"]{
-  --white:#1c1c1e;--bg:#2c2c2e;--bg2:#1c1c1e;--surface:#2c2c2e;
-  --divider:#38383a;--text:#f5f5f7;--text2:#aeaeb2;--text3:#6e6e73;
-  --blue:#2997ff;--blue-hover:#409cff;--blue-light:#1a2d4a;
-  --card-bg:#2c2c2e;--header-bg:rgba(28,28,30,0.88);
-  --footer-bg:#000000;--footer-text:#f5f5f7;
-  --green:#30d158;--green-light:#0d2a1a;
+  --white:#03030f;--bg:#07071a;--bg2:#020210;--surface:#0d0d24;
+  --divider:#1e2050;--text:#e8eaff;--text2:#8b90cc;--text3:#4a5080;
+  --blue:#818cf8;--blue-hover:#a5b4fc;--blue-light:#1a1a3a;
+  --card-bg:#0d0d24;--header-bg:rgba(3,3,15,0.92);
+  --footer-bg:#010108;--footer-text:#e8eaff;
+  --green:#34d399;--green-light:#052e1a;
+  --space-purple:#a78bfa;--space-cyan:#22d3ee;--space-pink:#f472b6;
+  --space-gold:#fbbf24;
 }
 [data-theme="gta"]{
   --white:#0a0a0f;--bg:#0f0f1a;--bg2:#080810;--surface:#13131f;
@@ -34,6 +36,190 @@
   --footer-bg:#000005;--footer-text:#fffef0;
   --gta-pink:#ff2d9f;--gta-cyan:#00e5ff;--gta-yellow:#ffd700;
   --green:#00e5ff;--green-light:#00151a;
+}
+
+/* ======= SPACE CANVAS ======= */
+#space-canvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+  display:none;
+}
+[data-theme="dark"] #space-canvas{display:block;}
+[data-theme="dark"] body{position:relative;}
+[data-theme="dark"] header,
+[data-theme="dark"] .page,
+[data-theme="dark"] footer{position:relative;z-index:1;}
+
+/* Space theme overrides */
+[data-theme="dark"] header{
+  background:rgba(3,3,15,0.85)!important;
+  backdrop-filter:saturate(180%) blur(24px);
+  border-bottom:1px solid rgba(129,140,248,0.2);
+  box-shadow:0 0 30px rgba(129,140,248,0.08);
+}
+[data-theme="dark"] .hero{
+  background:transparent!important;
+}
+[data-theme="dark"] .section-white,
+[data-theme="dark"] .section-pale,
+[data-theme="dark"] .section-gray{
+  background:rgba(3,3,15,0.65)!important;
+}
+[data-theme="dark"] .section-dark{
+  background:rgba(1,1,12,0.82)!important;
+}
+[data-theme="dark"] .hero-pill{
+  background:rgba(129,140,248,0.15);
+  color:var(--space-purple);
+  border:1px solid rgba(129,140,248,0.35);
+}
+[data-theme="dark"] .hero-h1{
+  background:linear-gradient(135deg,#e8eaff 0%,var(--space-purple) 40%,var(--space-cyan) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+[data-theme="dark"] .hero-accent{
+  background:linear-gradient(90deg,var(--space-cyan),var(--space-purple),var(--space-pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:space-hue 6s linear infinite;
+}
+@keyframes space-hue{
+  0%{filter:hue-rotate(0deg);}
+  100%{filter:hue-rotate(360deg);}
+}
+[data-theme="dark"] .stat-num{
+  background:linear-gradient(135deg,var(--space-cyan),var(--space-purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+[data-theme="dark"] .btn-dark{
+  background:linear-gradient(135deg,var(--space-purple),#6d28d9);
+  border:none;box-shadow:0 0 20px rgba(129,140,248,0.4);
+}
+[data-theme="dark"] .btn-dark:hover{
+  box-shadow:0 0 30px rgba(129,140,248,0.6);opacity:1;transform:translateY(-1px);
+}
+[data-theme="dark"] .btn-ghost{
+  border-color:rgba(34,211,238,0.5);color:var(--space-cyan);
+}
+[data-theme="dark"] .btn-ghost:hover{
+  background:rgba(34,211,238,0.1);border-color:var(--space-cyan);
+  box-shadow:0 0 20px rgba(34,211,238,0.25);
+}
+[data-theme="dark"] .btn-blue{
+  background:linear-gradient(135deg,var(--space-cyan),#0891b2);
+  box-shadow:0 0 20px rgba(34,211,238,0.4);
+}
+[data-theme="dark"] nav a.active,
+[data-theme="dark"] .mobile-nav a.active{color:var(--space-purple);}
+[data-theme="dark"] .hero-stats-row{border-top-color:rgba(129,140,248,0.2);}
+[data-theme="dark"] .stat-item+.stat-item{border-left-color:rgba(129,140,248,0.2);}
+
+/* Cards glow */
+[data-theme="dark"] .cap-cell,
+[data-theme="dark"] .team-card,
+[data-theme="dark"] .agent-card,
+[data-theme="dark"] .chatbot-card,
+[data-theme="dark"] .chart-box,
+[data-theme="dark"] .sav-result-panel,
+[data-theme="dark"] .sav-log-wrap{
+  background:rgba(13,13,36,0.8)!important;
+  border-color:rgba(129,140,248,0.15)!important;
+  backdrop-filter:blur(12px);
+  transition:box-shadow 0.3s,border-color 0.3s,transform 0.3s;
+}
+[data-theme="dark"] .cap-cell:hover{
+  border-color:rgba(129,140,248,0.5)!important;
+  box-shadow:0 0 32px rgba(129,140,248,0.2);
+  transform:translateY(-3px);
+}
+[data-theme="dark"] .team-card:hover{
+  border-color:rgba(34,211,238,0.4)!important;
+  box-shadow:0 0 28px rgba(34,211,238,0.15);
+}
+[data-theme="dark"] .cap-showcase{background:rgba(129,140,248,0.2)!important;}
+
+/* Table */
+[data-theme="dark"] .table-wrap{
+  background:rgba(13,13,36,0.8);
+  border-color:rgba(129,140,248,0.15);
+  backdrop-filter:blur(10px);
+}
+[data-theme="dark"] thead{background:rgba(7,7,26,0.9);}
+[data-theme="dark"] tr:hover td{background:rgba(129,140,248,0.06);}
+[data-theme="dark"] .badge-high{background:rgba(52,211,153,0.15);color:#34d399;}
+[data-theme="dark"] .badge-mid{background:rgba(251,191,36,0.15);color:#fbbf24;}
+
+/* Divider */
+[data-theme="dark"] .divider-line{background:rgba(129,140,248,0.15);}
+
+/* Floating orbs behind content */
+[data-theme="dark"] .hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 40% 30% at 20% 50%,rgba(167,139,250,0.08) 0%,transparent 70%),
+    radial-gradient(ellipse 35% 25% at 80% 30%,rgba(34,211,238,0.07) 0%,transparent 60%),
+    radial-gradient(ellipse 30% 20% at 50% 80%,rgba(244,114,182,0.06) 0%,transparent 60%);
+  animation:orbs-drift 12s ease-in-out infinite alternate;
+}
+@keyframes orbs-drift{
+  0%{transform:scale(1) translateX(0);}
+  100%{transform:scale(1.08) translateX(20px);}
+}
+
+/* Shooting stars */
+[data-theme="dark"] .hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.space-star-trail{
+  display:none;
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;overflow:hidden;
+}
+[data-theme="dark"] .space-star-trail{display:block;}
+.shooting-star{
+  position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;
+  box-shadow:0 0 6px 1px rgba(255,255,255,0.8);
+  animation:shoot linear infinite;
+}
+@keyframes shoot{
+  0%{transform:translate(0,0) rotate(-45deg) scaleX(1);opacity:1;}
+  70%{opacity:1;}
+  100%{transform:translate(400px,400px) rotate(-45deg) scaleX(60);opacity:0;}
+}
+
+/* Footer */
+[data-theme="dark"] footer{
+  background:rgba(1,1,12,0.9);
+  border-top:1px solid rgba(129,140,248,0.15);
+}
+[data-theme="dark"] .lang-btn.active,[data-theme="dark"] .theme-btn.active{
+  background:rgba(129,140,248,0.2);
+}
+[data-theme="dark"] .music-player{border-color:rgba(129,140,248,0.2);}
+[data-theme="dark"] .vol-slider::-webkit-slider-thumb{background:var(--space-purple);}
+[data-theme="dark"] .chat-send-btn{
+  background:linear-gradient(135deg,var(--space-purple),#6d28d9);
+}
+[data-theme="dark"] .msg.user .msg-bubble{
+  background:rgba(129,140,248,0.25);border-color:rgba(129,140,248,0.4);color:#e8eaff;
+}
+[data-theme="dark"] .agent-icon{
+  background:linear-gradient(135deg,var(--space-purple),#6d28d9);
+  box-shadow:0 0 16px rgba(129,140,248,0.4);
+}
+[data-theme="dark"] .result-tool{border-left-color:var(--space-purple);}
+[data-theme="dark"] .result-title{color:var(--space-cyan);}
+[data-theme="dark"] .team-role,[data-theme="dark"] .about-block h3{color:var(--space-cyan);}
+[data-theme="dark"] .sav-stat-num{color:var(--space-cyan)!important;}
+[data-theme="dark"] .sav-log-entry{border-left-color:var(--space-purple);}
+[data-theme="dark"] .sav-result-big{background:rgba(52,211,153,0.08);}
+[data-theme="dark"] .hero-pill .space-anim{animation:space-hue 4s linear infinite;}
+[data-theme="dark"] .mobile-nav{background:rgba(3,3,15,0.97);}
+[data-theme="dark"] .mob-settings-panel{background:rgba(7,7,26,0.98);}
+
+/* Planet orbit animation for the theme button area */
+[data-theme="dark"] .theme-btn.active{
+  background:rgba(129,140,248,0.2)!important;
+  box-shadow:0 0 10px rgba(129,140,248,0.4);
 }
 
 /* ======= RESET & BASE ======= */
@@ -473,6 +659,10 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:2.5rem 0 2re
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
+
+<!-- SPACE BACKGROUND (dark theme only) -->
+<canvas id="space-canvas" aria-hidden="true"></canvas>
+<div class="space-star-trail" id="shootingStars" aria-hidden="true"></div>
 
 <!-- ============ HEADER ============ -->
 <header>
@@ -2096,6 +2286,180 @@ function setVolume(v){
     }
   } catch(e) {}
 })();
+
+// ====================== SPACE BACKGROUND ENGINE ======================
+(function spaceEngine() {
+  const canvas = document.getElementById('space-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let W, H, stars=[], tStars=[], nebulae=[], animId=null, running=false, shootTimer=null, frame=0;
+
+  const STAR_COUNT=300, TWINKLE_CNT=55, NEBULA_CNT=5, SHOOT_MS=3500;
+
+  function rand(a,b){return a+Math.random()*(b-a);}
+
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+
+  function starColor(){
+    const r=Math.random();
+    if(r<0.52)return'#ffffff';
+    if(r<0.68)return'#a5b4fc';
+    if(r<0.80)return'#93c5fd';
+    if(r<0.90)return'#fde68a';
+    if(r<0.96)return'#fca5a5';
+    return'#6ee7b7';
+  }
+  function nebulaColor(){
+    return['#818cf8','#22d3ee','#f472b6','#a78bfa','#34d399'][Math.floor(Math.random()*5)];
+  }
+  function hex2rgba(hex,a){
+    const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+    return`rgba(${r},${g},${b},${a.toFixed(3)})`;
+  }
+
+  function build(){
+    stars=[];tStars=[];nebulae=[];
+    for(let i=0;i<STAR_COUNT;i++)stars.push({
+      x:Math.random()*W,y:Math.random()*H,
+      r:rand(0.3,1.5),alpha:rand(0.2,0.9),
+      layer:Math.floor(Math.random()*3),color:starColor()
+    });
+    for(let i=0;i<TWINKLE_CNT;i++)tStars.push({
+      x:Math.random()*W,y:Math.random()*H,
+      r:rand(1.0,2.8),baseAlpha:rand(0.45,1.0),alpha:0.5,
+      phase:Math.random()*Math.PI*2,spd:rand(0.007,0.028),
+      color:starColor(),cross:Math.random()>0.55
+    });
+    for(let i=0;i<NEBULA_CNT;i++)nebulae.push({
+      x:Math.random()*W,y:Math.random()*H,
+      rx:rand(90,260),ry:rand(55,180),
+      angle:Math.random()*Math.PI,
+      color:nebulaColor(),alpha:rand(0.022,0.06)
+    });
+  }
+
+  function drawNebulae(){
+    nebulae.forEach(n=>{
+      ctx.save();ctx.translate(n.x,n.y);ctx.rotate(n.angle);
+      const mx=Math.max(n.rx,n.ry);
+      const g=ctx.createRadialGradient(0,0,0,0,0,mx);
+      g.addColorStop(0,hex2rgba(n.color,n.alpha));
+      g.addColorStop(0.5,hex2rgba(n.color,n.alpha*0.35));
+      g.addColorStop(1,hex2rgba(n.color,0));
+      ctx.scale(n.rx/mx,n.ry/mx);
+      ctx.beginPath();ctx.arc(0,0,mx,0,Math.PI*2);
+      ctx.fillStyle=g;ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  const layerV=[0,0.0012,0.0038];
+  function drawStars(){
+    stars.forEach(s=>{
+      s.x-=layerV[s.layer];
+      if(s.x<-2)s.x=W+2;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=hex2rgba(s.color,s.alpha);ctx.fill();
+    });
+  }
+
+  function drawTwinkle(){
+    tStars.forEach(s=>{
+      s.phase+=s.spd;
+      s.alpha=s.baseAlpha*(0.45+0.55*Math.sin(s.phase));
+      // glow
+      const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*3);
+      g.addColorStop(0,hex2rgba(s.color,s.alpha));
+      g.addColorStop(0.4,hex2rgba(s.color,s.alpha*0.5));
+      g.addColorStop(1,hex2rgba(s.color,0));
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r*3,0,Math.PI*2);
+      ctx.fillStyle=g;ctx.fill();
+      // core
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=hex2rgba(s.color,Math.min(1,s.alpha*1.5));ctx.fill();
+      // cross rays
+      if(s.cross&&s.alpha>0.35){
+        const len=s.r*7*s.alpha;
+        ctx.save();ctx.globalAlpha=s.alpha*0.3;ctx.strokeStyle=s.color;ctx.lineWidth=0.7;
+        ctx.beginPath();ctx.moveTo(s.x-len,s.y);ctx.lineTo(s.x+len,s.y);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(s.x,s.y-len);ctx.lineTo(s.x,s.y+len);ctx.stroke();
+        ctx.globalAlpha=s.alpha*0.12;
+        const dl=len*0.55;
+        ctx.beginPath();ctx.moveTo(s.x-dl,s.y-dl);ctx.lineTo(s.x+dl,s.y+dl);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(s.x+dl,s.y-dl);ctx.lineTo(s.x-dl,s.y+dl);ctx.stroke();
+        ctx.restore();
+      }
+    });
+  }
+
+  function loop(){
+    if(!running)return;
+    frame++;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#02020d';ctx.fillRect(0,0,W,H);
+    drawNebulae();drawStars();drawTwinkle();
+    animId=requestAnimationFrame(loop);
+  }
+
+  // ---- SHOOTING STARS ----
+  function shoot(){
+    const c=document.getElementById('shootingStars');
+    if(!c||document.documentElement.getAttribute('data-theme')!=='dark')return;
+    const el=document.createElement('div');
+    el.className='shooting-star';
+    const sx=rand(W*0.05,W*0.9),sy=rand(H*0.02,H*0.3);
+    const angle=rand(28,58),dist=rand(220,520),dur=rand(0.8,1.9);
+    const dx=Math.cos(angle*Math.PI/180)*dist,dy=Math.sin(angle*Math.PI/180)*dist;
+    const tailLen=rand(60,200);
+    const kfName='kf'+Date.now()+Math.floor(Math.random()*9999);
+    const st=document.createElement('style');
+    st.textContent=`@keyframes ${kfName}{0%{transform:translate(0,0) scaleX(0.08);opacity:0}5%{opacity:1}80%{opacity:0.9}100%{transform:translate(${dx}px,${dy}px) scaleX(1);opacity:0}}`;
+    document.head.appendChild(st);
+    el.style.cssText=`left:${sx}px;top:${sy}px;width:${tailLen}px;height:1.5px;`+
+      `background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.95) 100%);`+
+      `border-radius:1px;box-shadow:0 0 5px 1px rgba(165,180,252,0.65);`+
+      `animation:${kfName} ${dur}s linear forwards;`;
+    c.appendChild(el);
+    setTimeout(()=>{el.remove();st.remove();},(dur+0.15)*1000);
+  }
+
+  function startShooting(){
+    if(shootTimer)return;
+    shoot();
+    shootTimer=setInterval(()=>{
+      if(document.documentElement.getAttribute('data-theme')!=='dark'){stopShooting();return;}
+      shoot();
+      if(Math.random()>0.72)setTimeout(shoot,rand(300,700));
+    },SHOOT_MS);
+  }
+
+  function stopShooting(){
+    clearInterval(shootTimer);shootTimer=null;
+    const c=document.getElementById('shootingStars');if(c)c.innerHTML='';
+  }
+
+  window.startSpaceCanvas=function(){
+    running=true;resize();build();loop();startShooting();
+  };
+  window.stopSpaceCanvas=function(){
+    running=false;if(animId)cancelAnimationFrame(animId);animId=null;
+    ctx.clearRect(0,0,W,H);stopShooting();
+  };
+
+  window.addEventListener('resize',()=>{if(!running)return;resize();build();});
+
+  // auto-start if dark on load
+  if(document.documentElement.getAttribute('data-theme')==='dark')window.startSpaceCanvas();
+})();
+
+// patch setTheme to toggle space
+const __setTheme_orig = setTheme;
+setTheme = function(theme){
+  __setTheme_orig(theme);
+  if(theme==='dark'){ window.startSpaceCanvas&&window.startSpaceCanvas(); }
+  else { window.stopSpaceCanvas&&window.stopSpaceCanvas(); }
+};
 
 applyLang();
 syncMobOpts();
