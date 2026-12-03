@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" data-lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ИИ в повседневной жизни</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* ======= THEME VARIABLES ======= */
+:root,[data-theme="light"]{
+  --white:#ffffff;--bg:#f5f5f7;--bg2:#fbfbfd;--surface:#ffffff;
+  --divider:#d2d2d7;--text:#1d1d1f;--text2:#6e6e73;--text3:#aeaeb2;
+  --blue:#0071e3;--blue-hover:#0077ed;--blue-light:#e8f0fe;
+  --card-bg:#ffffff;--header-bg:rgba(255,255,255,0.88);
+  --footer-bg:#1d1d1f;--footer-text:#f5f5f7;
+  --radius:18px;--radius-lg:24px;
+  --green:#34c759;--green-light:#e3f9ec;
+}
+[data-theme="dark"]{
+  --white:#1c1c1e;--bg:#2c2c2e;--bg2:#1c1c1e;--surface:#2c2c2e;
+  --divider:#38383a;--text:#f5f5f7;--text2:#aeaeb2;--text3:#6e6e73;
+  --blue:#2997ff;--blue-hover:#409cff;--blue-light:#1a2d4a;
+  --card-bg:#2c2c2e;--header-bg:rgba(28,28,30,0.88);
+  --footer-bg:#000000;--footer-text:#f5f5f7;
+  --green:#30d158;--green-light:#0d2a1a;
+}
+[data-theme="gta"]{
+  --white:#0a0a0f;--bg:#0f0f1a;--bg2:#080810;--surface:#13131f;
+  --divider:#ff6b35;--text:#fffef0;--text2:#c8c4a8;--text3:#7a7560;
+  --blue:#ff6b35;--blue-hover:#ff8c5a;--blue-light:#2a1a0f;
+  --card-bg:#13131f;--header-bg:rgba(8,8,16,0.95);
+  --footer-bg:#000005;--footer-text:#fffef0;
+  --gta-pink:#ff2d9f;--gta-cyan:#00e5ff;--gta-yellow:#ffd700;
+  --green:#00e5ff;--green-light:#00151a;
+}
+
+/* ======= RESET & BASE ======= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:17px;-webkit-font-smoothing:antialiased}
+body{
+  background:var(--white);color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  min-height:100vh;line-height:1.47;overflow-x:hidden;
+  opacity:0;animation:pagein 0.4s ease forwards;
+  transition:background 0.3s,color 0.3s;
+}
+@keyframes pagein{to{opacity:1}}
+a{color:inherit;text-decoration:none}
+
+/* ======= GTA FONT OVERRIDE ======= */
+[data-theme="gta"] .hero-h1,
+[data-theme="gta"] .section-title,
+[data-theme="gta"] .t-title,
+[data-theme="gta"] .t-headline,
+[data-theme="gta"] .logo{
+  font-family:'Bebas Neue',sans-serif;letter-spacing:0.04em;
+}
+[data-theme="gta"] header{
+  border-bottom:1px solid var(--gta-pink);
+  box-shadow:0 0 20px rgba(255,45,159,0.3);
+}
+[data-theme="gta"] .hero{
+  background:linear-gradient(180deg,#0a0010 0%,#050005 100%);
+  position:relative;overflow:hidden;
+}
+[data-theme="gta"] .hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 40% at 70% 30%,rgba(255,45,159,0.15) 0%,transparent 70%),
+             radial-gradient(ellipse 50% 50% at 20% 70%,rgba(0,229,255,0.1) 0%,transparent 60%);
+  pointer-events:none;
+}
+[data-theme="gta"] .btn-dark{background:linear-gradient(135deg,var(--gta-pink),#c0005a);border:none}
+[data-theme="gta"] .btn-ghost{border-color:var(--gta-cyan);color:var(--gta-cyan)}
+[data-theme="gta"] .hero-pill{background:rgba(255,45,159,0.15);color:var(--gta-pink);border:1px solid rgba(255,45,159,0.4)}
+[data-theme="gta"] .stat-num{color:var(--gta-pink)}
+[data-theme="gta"] .cap-cell:hover{border-color:var(--gta-pink)}
+[data-theme="gta"] nav a.active,[data-theme="gta"] .mobile-nav a.active{color:var(--gta-pink)}
+[data-theme="gta"] .section-dark{background:linear-gradient(135deg,#0a000f,#000010)}
+[data-theme="gta"] .badge-high{background:rgba(0,229,255,0.15);color:var(--gta-cyan)}
+[data-theme="gta"] .badge-mid{background:rgba(255,215,0,0.15);color:var(--gta-yellow)}
+[data-theme="gta"] .team-role,[data-theme="gta"] .about-block h3{color:var(--gta-cyan)}
+[data-theme="gta"] footer{border-top:1px solid var(--gta-pink)}
+[data-theme="gta"] .hero-stats-row{border-top-color:rgba(255,45,159,0.3)}
+[data-theme="gta"] .cap-showcase{background:var(--gta-pink)}
+[data-theme="gta"] .hero-h1{font-size:clamp(3rem,8vw,6rem);line-height:1.03;text-align:center;max-width:900px;margin-left:auto;margin-right:auto}
+[data-theme="gta"] .search-input:focus,[data-theme="gta"] input:focus,[data-theme="gta"] select:focus,[data-theme="gta"] textarea:focus{border-color:var(--gta-pink)}
+[data-theme="gta"] .chat-send-btn{background:linear-gradient(135deg,var(--gta-pink),#c0005a)}
+[data-theme="gta"] .msg.user .msg-bubble{background:rgba(255,45,159,0.2);border-color:rgba(255,45,159,0.4)}
+[data-theme="gta"] .btn-blue{background:linear-gradient(135deg,var(--gta-cyan),#0070a0)}
+[data-theme="gta"] .agent-icon{background:linear-gradient(135deg,var(--gta-pink),#c0005a)}
+[data-theme="gta"] .sav-stat-num{color:var(--gta-pink)!important}
+[data-theme="gta"] .sav-task-card{border-color:rgba(255,45,159,0.3)}
+[data-theme="gta"] .sav-task-card:has(input:checked){border-color:var(--gta-pink);background:rgba(255,45,159,0.07)}
+[data-theme="gta"] .sav-log-entry{border-left-color:var(--gta-pink)}
+[data-theme="gta"] .sav-result-panel{border-color:rgba(0,229,255,0.3);background:rgba(0,229,255,0.04)}
+
+/* ======= HEADER ======= */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--header-bg);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--divider);
+  display:flex;flex-direction:column;
+  transition:background 0.3s;
+}
+.header-top{
+  height:52px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 16px;width:100%;gap:0.5rem;
+}
+.logo{font-size:1rem;font-weight:600;letter-spacing:-0.02em;color:var(--text);white-space:nowrap;flex-shrink:0}
+nav{display:flex;align-items:center;gap:0}
+nav a{padding:0.3rem 0.8rem;font-size:0.74rem;font-weight:400;color:var(--text2);border-radius:6px;transition:color 0.15s}
+nav a:hover{color:var(--text)}
+nav a.active{color:var(--text);font-weight:500}
+.header-controls{display:flex;align-items:center;gap:0.5rem;flex-shrink:0}
+
+.lang-switcher{display:flex;align-items:center;gap:2px;background:var(--bg);border-radius:8px;padding:3px;border:1px solid var(--divider)}
+.lang-btn{background:none;border:none;cursor:pointer;font-size:0.68rem;font-weight:600;color:var(--text3);padding:0.2rem 0.5rem;border-radius:5px;transition:all 0.15s;font-family:inherit}
+.lang-btn.active,.lang-btn:hover{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+
+.theme-switcher{display:flex;align-items:center;gap:2px;background:var(--bg);border-radius:8px;padding:3px;border:1px solid var(--divider)}
+.theme-btn{background:none;border:none;cursor:pointer;font-size:0.85rem;padding:0.2rem 0.5rem;border-radius:5px;transition:all 0.15s;line-height:1}
+.theme-btn.active,.theme-btn:hover{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+
+.music-player{display:flex;align-items:center;gap:0.35rem;background:var(--bg);border-radius:30px;padding:0.25rem 0.75rem;border:1px solid var(--divider)}
+.music-btn{background:none;border:none;cursor:pointer;color:var(--blue);font-size:0.75rem;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;transition:opacity 0.15s;flex-shrink:0}
+.music-btn:hover{opacity:0.65}
+.music-sep{width:1px;height:14px;background:var(--divider);flex-shrink:0}
+.vol-slider{-webkit-appearance:none;appearance:none;width:52px;height:2px;border-radius:1px;background:var(--divider);outline:none;cursor:pointer}
+.vol-slider::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--blue);cursor:pointer}
+.music-label{font-size:0.62rem;color:var(--text3);max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ham-btn{display:none;background:none;border:none;cursor:pointer;width:36px;height:36px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:8px;padding:6px;flex-shrink:0}
+.ham-btn span{display:block;width:20px;height:2px;background:var(--text);border-radius:1px;transition:all 0.2s}
+.mobile-nav{display:none;flex-direction:column;background:var(--header-bg);border-top:1px solid var(--divider);padding:0.5rem 0.75rem 0.75rem;gap:0.15rem}
+.mobile-nav.open{display:flex}
+.mobile-nav a{padding:0.75rem 1rem;font-size:0.95rem;font-weight:500;color:var(--text2);border-radius:10px;transition:background 0.15s,color 0.15s}
+.mobile-nav a:hover{background:var(--bg);color:var(--text)}
+.mobile-nav a.active{background:var(--bg);color:var(--blue)}
+
+/* ======= PAGE SYSTEM ======= */
+.page{display:none;padding-top:52px;min-height:100vh}
+.page.active{display:block}
+.container{max-width:1080px;margin:0 auto;padding:0 22px}
+.container-narrow{max-width:740px;margin:0 auto;padding:0 22px}
+.section-pale{background:var(--bg2)}
+.section-gray{background:var(--bg)}
+.section-white{background:var(--white)}
+.section-dark{background:#1d1d1f;color:#f5f5f7}
+[data-theme="dark"] .section-dark{background:#000000}
+.py-xl{padding-top:120px;padding-bottom:120px}
+.py-lg{padding-top:80px;padding-bottom:80px}
+.py-md{padding-top:56px;padding-bottom:56px}
+
+/* ======= TYPOGRAPHY ======= */
+.t-display{font-size:clamp(2.8rem,7vw,5.5rem);font-weight:700;letter-spacing:-0.025em;line-height:1.05}
+.t-title{font-size:clamp(2rem,4vw,3.2rem);font-weight:700;letter-spacing:-0.02em;line-height:1.1}
+.t-headline{font-size:clamp(1.4rem,2.5vw,2rem);font-weight:600;letter-spacing:-0.015em;line-height:1.2}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin-bottom:0.5rem}
+.section-sub{color:var(--text2);font-size:1rem;margin-bottom:2.5rem;max-width:600px}
+.t-body{font-size:1rem;line-height:1.6;color:var(--text2);font-weight:400}
+
+/* ======= BUTTONS ======= */
+.btn{display:inline-flex;align-items:center;gap:0.4rem;padding:0.65rem 1.4rem;border-radius:980px;font-size:0.88rem;font-weight:500;cursor:pointer;border:none;transition:all 0.2s;white-space:nowrap;font-family:inherit}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-hover)}
+.btn-dark{background:var(--text);color:var(--white)}.btn-dark:hover{opacity:0.85}
+.btn-ghost{background:transparent;color:var(--blue);border:1px solid rgba(0,113,227,0.35)}.btn-ghost:hover{border-color:var(--blue);background:var(--blue-light)}
+[data-theme="dark"] .btn-dark{background:#f5f5f7;color:#1d1d1f}
+.btn-row{display:flex;gap:0.75rem;flex-wrap:wrap}
+.btn-sm{padding:0.4rem 1rem;font-size:0.8rem}
+.btn-danger{background:#ff3b30;color:#fff;border:none}.btn-danger:hover{opacity:0.85}
+
+/* ======= HOME ======= */
+.hero{background:var(--white);text-align:center;padding-top:130px;padding-bottom:80px;position:relative;overflow:hidden;transition:background 0.3s}
+.hero-pill{display:inline-flex;align-items:center;gap:0.5rem;background:var(--blue-light);color:var(--blue);border-radius:30px;padding:0.3rem 0.9rem;font-size:0.78rem;font-weight:500;margin-bottom:1.75rem}
+.hero-h1{font-size:clamp(3rem,8vw,6rem);font-weight:700;letter-spacing:-0.03em;line-height:1.03;color:var(--text);margin-bottom:1.5rem;max-width:900px;margin-left:auto;margin-right:auto}
+.hero-sub{font-size:clamp(1rem,2vw,1.3rem);color:var(--text2);max-width:600px;margin:0 auto 2.5rem;line-height:1.5;font-weight:400}
+.hero-stats-row{display:flex;justify-content:center;gap:0;margin-top:4rem;border-top:1px solid var(--divider);padding-top:3.5rem}
+.stat-item{flex:1;max-width:280px;text-align:center;padding:0 1.5rem;display:flex;flex-direction:column;align-items:center}
+.stat-item+.stat-item{border-left:1px solid var(--divider)}
+.stat-num{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;letter-spacing:-0.025em;color:var(--text);display:block;text-align:center}
+.stat-label{font-size:0.82rem;color:var(--text2);margin-top:0.3rem;display:block;text-align:center}
+
+.home-chart-wrap{background:var(--bg2);padding:3rem 2rem}
+.chart-box{background:var(--surface);border-radius:var(--radius-lg);padding:2rem;border:1px solid var(--divider)}
+.chart-title{font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:0.3rem;letter-spacing:-0.01em}
+.chart-sub{font-size:0.8rem;color:var(--text2);margin-bottom:1.5rem}
+.chart-canvas-wrap{position:relative;width:100%;height:260px}
+@media(max-width:700px){.chart-canvas-wrap{height:200px}}
+canvas.chart{position:absolute;inset:0;width:100%!important;height:100%!important}
+
+.cap-showcase{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--divider);border-radius:var(--radius-lg);overflow:hidden}
+.cap-cell{background:var(--surface);padding:3rem 2.5rem;cursor:pointer;transition:background 0.15s}
+.cap-cell:hover{background:var(--bg)}
+.cap-cell-icon{font-size:2.4rem;margin-bottom:1.25rem;display:block}
+.cap-cell-title{font-size:1.1rem;font-weight:600;letter-spacing:-0.015em;margin-bottom:0.5rem;color:var(--text)}
+.cap-cell-desc{font-size:0.875rem;color:var(--text2);line-height:1.6;max-width:340px}
+
+/* ======= ANALYTICS ======= */
+.article-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.article-col h3{font-size:1.2rem;font-weight:600;letter-spacing:-0.015em;margin-bottom:1rem;color:var(--text)}
+.article-col p{font-size:0.9rem;color:var(--text2);line-height:1.75;margin-bottom:0.9rem}
+.divider-line{height:1px;background:var(--divider);margin:0}
+.table-controls{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;align-items:center}
+.search-input{flex:1;min-width:200px;background:var(--bg);border:1px solid var(--divider);border-radius:10px;padding:0.6rem 1rem;color:var(--text);font-size:0.875rem;outline:none;font-family:inherit;transition:border-color 0.15s}
+.search-input:focus{border-color:var(--blue);background:var(--surface)}
+.filter-select{background:var(--bg);border:1px solid var(--divider);border-radius:10px;padding:0.6rem 1rem;color:var(--text);font-size:0.875rem;outline:none;cursor:pointer;font-family:inherit}
+.filter-select:focus{border-color:var(--blue)}
+.filter-select option{background:var(--surface)}
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--divider);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:0.875rem}
+thead{background:var(--bg)}
+th{padding:0.9rem 1.1rem;text-align:left;color:var(--text2);font-weight:500;font-size:0.76rem;cursor:pointer;white-space:nowrap;user-select:none;letter-spacing:0.01em}
+th:hover{color:var(--text)}
+th.sorted-asc::after{content:' ↑';color:var(--blue)}
+th.sorted-desc::after{content:' ↓';color:var(--blue)}
+td{padding:0.85rem 1.1rem;border-top:1px solid var(--divider);color:var(--text2);vertical-align:middle}
+tr:hover td{background:var(--bg)}
+.badge{display:inline-flex;align-items:center;padding:0.15rem 0.6rem;border-radius:20px;font-size:0.73rem;font-weight:500}
+.badge-high{background:#e3f9ec;color:#1a7f42}
+.badge-mid{background:#fff4e0;color:#996500}
+.badge-low{background:var(--bg);color:var(--text2)}
+.table-empty{text-align:center;padding:3rem;color:var(--text3);font-size:0.9rem}
+
+/* ======= GALLERY ======= */
+.gallery-filters{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem;justify-content:center}
+.filter-btn{background:var(--bg);border:1px solid var(--divider);border-radius:980px;padding:0.4rem 1rem;color:var(--text2);font-size:0.8rem;font-weight:400;cursor:pointer;transition:all 0.15s;font-family:inherit}
+.filter-btn:hover{color:var(--text);border-color:var(--text3)}
+.filter-btn.active{background:var(--text);color:var(--white);border-color:var(--text)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery-card{border-radius:var(--radius);overflow:hidden;background:var(--surface);cursor:pointer;transition:transform 0.22s,box-shadow 0.22s;position:relative;border:1px solid var(--divider)}
+.gallery-card:hover{transform:translateY(-4px);box-shadow:0 24px 56px rgba(0,0,0,0.13)}
+.gallery-img{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.gallery-img svg{width:100%;height:100%;position:absolute;inset:0}
+.gallery-info{padding:0.9rem 1.1rem 1.1rem;background:var(--surface)}
+.gallery-title{font-weight:600;font-size:0.875rem;color:var(--text);margin-bottom:0.2rem}
+.gallery-cat{font-size:0.72rem;color:var(--text3)}
+.gallery-badge{position:absolute;top:10px;left:10px;background:rgba(255,255,255,0.9);backdrop-filter:blur(6px);border-radius:6px;padding:0.18rem 0.55rem;font-size:0.67rem;font-weight:600;color:#1d1d1f}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(12px);z-index:200;align-items:center;justify-content:center;padding:2rem}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--surface);border-radius:var(--radius-lg);max-width:540px;width:100%;padding:2rem;position:relative;box-shadow:0 32px 80px rgba(0,0,0,0.25)}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--bg);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:0.85rem;color:var(--text2);display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--divider)}
+.modal-img{width:100%;aspect-ratio:16/9;background:var(--bg);border-radius:var(--radius);margin-bottom:1.25rem;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.modal-img svg{width:100%;height:100%}
+.modal-title{font-size:1.3rem;font-weight:600;letter-spacing:-0.015em;margin-bottom:0.75rem;color:var(--text)}
+.modal-desc{color:var(--text2);font-size:0.9rem;line-height:1.65}
+.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.media-card{background:var(--bg);border-radius:var(--radius-lg);overflow:hidden}
+.video-link-card{display:block;text-decoration:none;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s}
+.video-link-card:hover{transform:translateY(-3px);box-shadow:0 20px 48px rgba(0,0,0,0.12)}
+.video-thumb{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden}
+.play-btn-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.play-btn{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#1d1d1f;box-shadow:0 4px 20px rgba(0,0,0,0.3);transition:transform 0.15s;padding-left:4px}
+.video-link-card:hover .play-btn{transform:scale(1.1)}
+.yt-badge{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.6);color:#fff;border-radius:5px;padding:0.15rem 0.5rem;font-size:0.68rem;font-weight:600}
+.media-info{padding:1.25rem 1.4rem 1.4rem}
+.media-title{font-weight:500;font-size:0.95rem;color:var(--text);margin-bottom:0.3rem}
+.media-desc{color:var(--text2);font-size:0.84rem;line-height:1.55}
+.anim-canvas{width:100%;aspect-ratio:21/6;background:#1d1d1f;position:relative;overflow:hidden}
+#aiCanvas{width:100%;height:100%}
+
+/* ======= AI STUDIO ======= */
+.studio-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.agent-card{background:var(--bg);border-radius:var(--radius-lg);padding:2rem}
+.agent-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.75rem}
+.agent-icon{width:44px;height:44px;border-radius:12px;background:var(--text);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.agent-title{font-weight:600;font-size:1rem;letter-spacing:-0.01em;color:var(--text)}
+.agent-subtitle{color:var(--text2);font-size:0.8rem;margin-top:0.15rem;line-height:1.4}
+.agent-form{display:flex;flex-direction:column;gap:1rem}
+label{font-size:0.78rem;font-weight:500;color:var(--text2);display:block;margin-bottom:0.35rem}
+input[type=text],input[type=number],textarea,select{width:100%;background:var(--surface);border:1px solid var(--divider);border-radius:10px;padding:0.65rem 1rem;color:var(--text);font-size:0.875rem;outline:none;font-family:inherit;resize:vertical;transition:border-color 0.15s}
+input[type=text]:focus,input[type=number]:focus,textarea:focus,select:focus{border-color:var(--blue)}
+select option{background:var(--surface)}
+.agent-result{background:var(--surface);border-radius:var(--radius);padding:1.4rem;margin-top:1rem;display:none;border:1px solid var(--divider)}
+.agent-result.show{display:block}
+.result-title{font-weight:600;color:var(--blue);margin-bottom:0.75rem;font-size:0.82rem}
+.result-body{color:var(--text2);font-size:0.875rem;line-height:1.65}
+.result-tool{background:var(--bg);border-radius:10px;padding:1rem;margin-top:0.75rem;border-left:3px solid var(--blue)}
+.result-tool h4{color:var(--text);font-size:0.875rem;margin-bottom:0.3rem;font-weight:500}
+.result-tool p{font-size:0.8rem;color:var(--text2)}
+.loading-dots{display:inline-flex;gap:0.3rem;align-items:center}
+.loading-dots span{width:5px;height:5px;border-radius:50%;background:var(--blue);animation:dot-bounce 1.2s infinite}
+.loading-dots span:nth-child(2){animation-delay:0.2s}
+.loading-dots span:nth-child(3){animation-delay:0.4s}
+@keyframes dot-bounce{0%,80%,100%{transform:scale(0.6);opacity:0.4}40%{transform:scale(1);opacity:1}}
+.chatbot-card{background:var(--bg);border-radius:var(--radius-lg);overflow:hidden}
+.chat-header-bar{padding:1.25rem 1.5rem;border-bottom:1px solid var(--divider);display:flex;align-items:center;gap:0.85rem;background:var(--surface)}
+.chat-messages{height:380px;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:0.85rem;background:var(--bg)}
+.chat-messages::-webkit-scrollbar{width:4px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--divider);border-radius:2px}
+.msg{display:flex;gap:0.6rem;align-items:flex-end}
+.msg.user{flex-direction:row-reverse}
+.msg-avatar{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.8rem}
+.msg.bot .msg-avatar{background:var(--text);color:var(--white)}
+.msg.user .msg-avatar{background:var(--divider);color:var(--text2)}
+.msg-bubble{background:var(--surface);border-radius:16px;padding:0.65rem 0.95rem;font-size:0.855rem;color:var(--text2);max-width:76%;border:1px solid var(--divider);line-height:1.55}
+.msg.user .msg-bubble{background:var(--blue);color:#fff;border-color:transparent}
+.chat-chips{display:flex;gap:0.5rem;flex-wrap:wrap;padding:0.65rem 1.25rem 0;background:var(--surface);border-top:1px solid var(--divider)}
+.chat-chip{background:var(--bg);border:1px solid var(--divider);border-radius:980px;padding:0.3rem 0.85rem;font-size:0.78rem;font-weight:500;color:var(--text2);cursor:pointer;font-family:inherit;transition:all 0.15s;white-space:nowrap}
+.chat-chip:hover{background:var(--blue-light);border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
+[data-theme="gta"] .chat-chip{border-color:rgba(255,45,159,0.3);color:var(--text2)}
+[data-theme="gta"] .chat-chip:hover{background:rgba(255,45,159,0.1);border-color:var(--gta-pink);color:var(--gta-pink)}
+.chat-input-row{display:flex;gap:0.6rem;padding:0.65rem 1.25rem 1rem;background:var(--surface)}
+.chat-input{flex:1;background:var(--bg);border:1px solid var(--divider);border-radius:10px;padding:0.65rem 1rem;color:var(--text);font-size:0.855rem;outline:none;font-family:inherit}
+.chat-input:focus{border-color:var(--blue);background:var(--surface)}
+.chat-send-btn{background:var(--blue);border:none;border-radius:10px;padding:0.65rem 1.1rem;color:#fff;font-size:0.855rem;font-weight:500;cursor:pointer;font-family:inherit;transition:background 0.15s}
+.chat-send-btn:hover{background:var(--blue-hover)}
+
+/* ======= ABOUT ======= */
+.about-intro{background:var(--white);text-align:center;padding-top:100px;padding-bottom:80px;transition:background 0.3s}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--divider);border-radius:var(--radius-lg);overflow:hidden}
+.about-block{background:var(--surface);padding:2.25rem}
+.about-block h3{font-size:1rem;font-weight:600;color:var(--blue);margin-bottom:1rem;letter-spacing:-0.01em}
+.about-block ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.about-block li{color:var(--text2);font-size:0.875rem;padding-left:1.1rem;position:relative;line-height:1.5}
+.about-block li::before{content:'·';position:absolute;left:0;color:var(--blue);font-size:1rem;top:-0.05rem;font-weight:700}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.team-card{background:var(--surface);border-radius:var(--radius-lg);padding:2rem 1.75rem;border:1px solid var(--divider);display:flex;flex-direction:column;gap:0}
+.team-avatar{width:72px;height:72px;border-radius:50%;background:var(--bg);margin:0 0 1.25rem;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:2px solid var(--divider)}
+.team-name{font-weight:700;font-size:1rem;color:var(--text);margin-bottom:0.2rem;letter-spacing:-0.01em}
+.team-role{font-size:0.8rem;color:var(--blue);font-weight:500;margin-bottom:1rem}
+.team-tasks{list-style:none;display:flex;flex-direction:column;gap:0.45rem;margin-top:0.25rem}
+.team-tasks li{font-size:0.8rem;color:var(--text2);line-height:1.45;padding-left:1rem;position:relative}
+.team-tasks li::before{content:'·';position:absolute;left:0;color:var(--text3);font-weight:700}
+.tech-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.25rem}
+.tech-tag{background:var(--bg);border-radius:6px;padding:0.2rem 0.6rem;font-size:0.72rem;color:var(--text2)}
+
+/* ======= SAVINGS PAGE ======= */
+.sav-hero{text-align:center;padding:3rem 0 2rem}
+.sav-stats-row{display:flex;justify-content:center;gap:0;border:1px solid var(--divider);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface);margin:2rem 0}
+.sav-stat{flex:1;padding:2rem 1.5rem;text-align:center;border-right:1px solid var(--divider)}
+.sav-stat:last-child{border-right:none}
+.sav-stat-num{font-size:clamp(2rem,4vw,2.8rem);font-weight:700;letter-spacing:-0.025em;color:var(--green);display:block;line-height:1}
+.sav-stat-label{font-size:0.8rem;color:var(--text2);margin-top:0.4rem;display:block;line-height:1.4}
+
+.sav-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2rem}
+.sav-col-title{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:1.25rem;letter-spacing:-0.01em}
+
+/* Task cards */
+.sav-tasks-wrap{display:flex;flex-direction:column;gap:1rem}
+.sav-category{margin-bottom:1.5rem}
+.sav-category-label{font-size:0.72rem;font-weight:600;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem;display:block}
+.sav-task-card{background:var(--surface);border:1.5px solid var(--divider);border-radius:14px;padding:1rem 1.1rem;cursor:pointer;transition:border-color 0.15s,background 0.15s}
+.sav-task-card:has(input[type=checkbox]:checked){border-color:var(--blue);background:var(--blue-light)}
+.sav-task-top{display:flex;align-items:flex-start;gap:0.75rem}
+.sav-task-top input[type=checkbox]{width:17px;height:17px;accent-color:var(--blue);cursor:pointer;flex-shrink:0;margin-top:2px}
+.sav-task-info{flex:1}
+.sav-task-name{font-size:0.875rem;font-weight:500;color:var(--text);line-height:1.3}
+.sav-task-tool{font-size:0.75rem;color:var(--text3);margin-top:0.15rem}
+.sav-task-sliders{display:none;padding:0.9rem 0 0 1.75rem;gap:0.6rem;flex-direction:column}
+.sav-task-card:has(input[type=checkbox]:checked) .sav-task-sliders{display:flex}
+.sav-slider-row{display:flex;align-items:center;gap:0.6rem}
+.sav-slider-row label{font-size:0.72rem;color:var(--text2);margin:0;white-space:nowrap;min-width:110px}
+.sav-slider-row input[type=range]{flex:1;accent-color:var(--blue);cursor:pointer}
+.sav-slider-val{font-size:0.72rem;font-weight:600;color:var(--text);min-width:28px;text-align:right}
+
+/* Result panel */
+.sav-result-panel{background:var(--surface);border:1.5px solid var(--divider);border-radius:var(--radius-lg);padding:1.75rem;position:sticky;top:76px}
+.sav-result-title{font-size:0.85rem;font-weight:600;color:var(--text2);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:1.25rem}
+.sav-result-row{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid var(--divider)}
+.sav-result-row:last-of-type{border-bottom:none}
+.sav-result-label{font-size:0.875rem;color:var(--text2)}
+.sav-result-val{font-size:1rem;font-weight:600;color:var(--text)}
+.sav-result-val.green{color:var(--green)}
+.sav-result-big{background:var(--green-light);border-radius:12px;padding:1.1rem;text-align:center;margin-top:1rem}
+.sav-result-big-num{font-size:2.4rem;font-weight:700;letter-spacing:-0.025em;color:var(--green)}
+.sav-result-big-label{font-size:0.8rem;color:var(--text2);margin-top:0.2rem}
+.sav-time-breakdown{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;margin-top:0.75rem}
+.sav-time-cell{background:var(--surface);border-radius:10px;padding:0.75rem;text-align:center;border:1px solid var(--divider)}
+.sav-time-cell-val{font-size:1rem;font-weight:700;color:var(--text);display:block}
+.sav-time-cell-label{font-size:0.68rem;color:var(--text3);display:block;margin-top:0.15rem}
+
+/* Log */
+.sav-log-wrap{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--divider);overflow:hidden}
+.sav-log-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--divider);display:flex;align-items:center;justify-content:space-between;background:var(--bg)}
+.sav-log-title{font-size:1rem;font-weight:600;color:var(--text)}
+.sav-log-form{padding:1.25rem 1.5rem;border-bottom:1px solid var(--divider);display:grid;grid-template-columns:1fr 1fr auto auto auto;gap:0.75rem;align-items:end}
+.sav-log-form-field{display:flex;flex-direction:column;gap:0.3rem}
+.sav-log-form-field label{font-size:0.72rem;font-weight:500;color:var(--text2);margin:0}
+.sav-log-form-field input,.sav-log-form-field select{padding:0.5rem 0.75rem;font-size:0.82rem}
+.sav-log-list{max-height:360px;overflow-y:auto}
+.sav-log-entry{display:flex;align-items:center;gap:1rem;padding:0.9rem 1.5rem;border-bottom:1px solid var(--divider);transition:background 0.1s;border-left:3px solid var(--blue)}
+.sav-log-entry:last-child{border-bottom:none}
+.sav-log-entry:hover{background:var(--bg)}
+.sav-log-entry-info{flex:1}
+.sav-log-entry-name{font-size:0.875rem;font-weight:500;color:var(--text)}
+.sav-log-entry-meta{font-size:0.75rem;color:var(--text3);margin-top:0.15rem}
+.sav-log-entry-saved{font-size:0.875rem;font-weight:600;color:var(--green)}
+.sav-log-delete{background:none;border:none;color:var(--text3);cursor:pointer;font-size:0.85rem;padding:0.3rem;border-radius:6px;transition:color 0.15s,background 0.15s;flex-shrink:0}
+.sav-log-delete:hover{color:#ff3b30;background:rgba(255,59,48,0.1)}
+.sav-log-empty{text-align:center;padding:2.5rem;color:var(--text3);font-size:0.875rem}
+.sav-log-total{padding:0.9rem 1.5rem;background:var(--bg);border-top:1px solid var(--divider);display:flex;justify-content:space-between;align-items:center}
+.sav-log-total-label{font-size:0.8rem;font-weight:500;color:var(--text2)}
+.sav-log-total-val{font-size:1rem;font-weight:700;color:var(--green)}
+
+/* savings chart */
+.sav-chart-wrap{margin-top:2rem}
+
+/* ======= FOOTER ======= */
+footer{background:var(--footer-bg);color:var(--footer-text);padding:2.5rem 0 2rem;transition:background 0.3s}
+.footer-inner{max-width:1080px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5rem}
+.footer-logo{font-size:1rem;font-weight:600;color:var(--footer-text);margin-bottom:0.5rem}
+.footer-uni{font-size:0.78rem;color:#6e6e73;line-height:1.65}
+.footer-col h4{font-size:0.72rem;font-weight:500;color:#6e6e73;margin-bottom:0.75rem;letter-spacing:0.03em}
+.footer-col span,.footer-col p{font-size:0.78rem;color:#aeaeb2;line-height:1.65;display:block}
+.footer-bottom{max-width:1080px;margin:1.75rem auto 0;padding:1.5rem 22px 0;border-top:1px solid #424245;display:flex;justify-content:space-between;align-items:center}
+.footer-bottom span{font-size:0.72rem;color:#6e6e73}
+
+/* ======= RESPONSIVE ======= */
+@media(max-width:900px){
+  .studio-two,.media-grid,.article-layout,.about-grid,.cap-showcase,.sav-layout{grid-template-columns:1fr}
+  .hero-stats-row,.sav-stats-row{flex-direction:column}
+  .hero{text-align:center}
+  .stat-item{border:none!important;border-top:1px solid var(--divider)!important;padding:2rem 0 0!important;text-align:center!important;align-items:center!important;justify-content:center!important;width:100%}
+  .stat-item:first-child{border-top:none!important;padding-top:0!important}
+  .sav-stat{border-right:none;border-bottom:1px solid var(--divider)}
+  .sav-stat:last-child{border-bottom:none}
+  .sav-result-panel{position:static}
+  .sav-log-form{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  nav{display:none}
+  .ham-btn{display:flex}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:1fr}
+  .hero-h1{font-size:2.4rem}
+  .py-xl{padding-top:60px;padding-bottom:60px}
+  .py-lg{padding-top:48px;padding-bottom:48px}
+  .footer-bottom{flex-direction:column;gap:0.5rem;text-align:center}
+  .page{padding-top:52px}
+  .lang-switcher,.theme-switcher{display:none}
+  .music-player{padding:0.2rem 0.5rem;gap:0.25rem}
+  .music-label{display:none}
+  .vol-slider{width:40px}
+  .sav-time-breakdown{grid-template-columns:1fr 1fr}
+  .sav-log-form{grid-template-columns:1fr}
+}
+@media(max-width:420px){.gallery-grid{grid-template-columns:1fr}.hero-h1{font-size:2rem}.btn-row{flex-direction:column;align-items:center}}
+@media(prefers-reduced-motion:reduce){body{animation:none;opacity:1}}
+
+/* ======= HERO H1 CENTERING ======= */
+.hero-h1{text-align:center;width:100%;display:block}
+.hero-accent{color:var(--blue)}
+[data-theme="gta"] .hero-accent{
+  background:linear-gradient(135deg,var(--gta-pink),var(--gta-cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ======= MOBILE SETTINGS DROPDOWN ======= */
+.mob-settings-wrap{display:none;padding:0.5rem 1rem 0.75rem;border-top:1px solid var(--divider);background:var(--header-bg)}
+.mob-settings-wrap.open{display:block}
+.mob-settings-btn{width:100%;background:var(--bg);border:1px solid var(--divider);border-radius:10px;padding:0.6rem 1rem;color:var(--text);font-size:0.875rem;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:space-between;transition:background 0.15s}
+.mob-settings-btn:hover{background:var(--surface)}
+.mob-settings-btn .caret{transition:transform 0.2s;display:inline-block}
+.mob-settings-btn.open-caret .caret{transform:rotate(180deg)}
+.mob-settings-panel{background:var(--surface);border:1px solid var(--divider);border-radius:10px;margin-top:0.5rem;overflow:hidden}
+.mob-settings-row{display:flex;align-items:center;justify-content:space-between;padding:0.65rem 1rem;border-bottom:1px solid var(--divider)}
+.mob-settings-row:last-child{border-bottom:none}
+.mob-settings-label{font-size:0.8rem;color:var(--text2);font-weight:500}
+.mob-settings-opts{display:flex;gap:4px}
+.mob-opt-btn{background:none;border:1px solid var(--divider);border-radius:6px;padding:0.2rem 0.55rem;font-size:0.72rem;font-weight:600;color:var(--text3);cursor:pointer;font-family:inherit;transition:all 0.15s}
+.mob-opt-btn.active,.mob-opt-btn:hover{background:var(--text);color:var(--white);border-color:var(--text)}
+[data-theme="gta"] .mob-opt-btn.active{background:var(--gta-pink);border-color:var(--gta-pink);color:#fff}
+@media(max-width:700px){
+  .mob-settings-wrap{display:none}
+  .mob-settings-wrap.open{display:block}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="header-top">
+    <div class="logo" data-i18n="logo">ИИ в жизни</div>
+    <nav>
+      <a href="#" class="active" onclick="showPage('home',this);return false" data-i18n="nav_home">Главная</a>
+      <a href="#" onclick="showPage('analytics',this);return false" data-i18n="nav_analytics">Аналитика</a>
+      <a href="#" onclick="showPage('savings',this);return false" data-i18n="nav_savings">Экономия</a>
+      <a href="#" onclick="showPage('gallery',this);return false" data-i18n="nav_gallery">Галерея</a>
+      <a href="#" onclick="showPage('studio',this);return false">AI Studio</a>
+      <a href="#" onclick="showPage('about',this);return false" data-i18n="nav_about">О проекте</a>
+    </nav>
+    <div class="header-controls">
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" onclick="setLang('kz')">KZ</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+      <div class="theme-switcher">
+        <button class="theme-btn active" onclick="setTheme('light')" title="Светлая">☀️</button>
+        <button class="theme-btn" onclick="setTheme('dark')" title="Тёмная">🌙</button>
+        <button class="theme-btn" onclick="setTheme('gta')" title="GTA 6">🎮</button>
+      </div>
+      <div class="music-player">
+        <button class="music-btn" onclick="prevTrack()">⏮</button>
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶</button>
+        <button class="music-btn" onclick="nextTrack()">⏭</button>
+        <span class="music-sep"></span>
+        <span class="music-label" id="trackLabel">Ambient</span>
+        <span class="music-sep"></span>
+        <span style="font-size:0.65rem;color:var(--text3)">🔈</span>
+        <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.05" value="0.4" oninput="setVolume(this.value)">
+      </div>
+    </div>
+    <button class="ham-btn" onclick="toggleMobileMenu()" id="hamBtn" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#" class="active" onclick="showPage('home',this);closeMobileMenu();return false" data-i18n="nav_home">Главная</a>
+    <a href="#" onclick="showPage('analytics',this);closeMobileMenu();return false" data-i18n="nav_analytics">Аналитика</a>
+    <a href="#" onclick="showPage('savings',this);closeMobileMenu();return false" data-i18n="nav_savings">Экономия</a>
+    <a href="#" onclick="showPage('gallery',this);closeMobileMenu();return false" data-i18n="nav_gallery">Галерея</a>
+    <a href="#" onclick="showPage('studio',this);closeMobileMenu();return false">AI Studio</a>
+    <a href="#" onclick="showPage('about',this);closeMobileMenu();return false" data-i18n="nav_about">О проекте</a>
+  </nav>
+  <div class="mob-settings-wrap" id="mobSettingsWrap">
+    <button class="mob-settings-btn" id="mobSettingsBtn" onclick="toggleMobSettings()">
+      <span>⚙️ Язык и тема</span><span class="caret">▾</span>
+    </button>
+    <div class="mob-settings-panel" id="mobSettingsPanel" style="display:none">
+      <div class="mob-settings-row">
+        <span class="mob-settings-label">Язык</span>
+        <div class="mob-settings-opts">
+          <button class="mob-opt-btn active" onclick="setLang('ru');syncMobOpts()" id="mobLangRu">RU</button>
+          <button class="mob-opt-btn" onclick="setLang('kz');syncMobOpts()" id="mobLangKz">KZ</button>
+          <button class="mob-opt-btn" onclick="setLang('en');syncMobOpts()" id="mobLangEn">EN</button>
+        </div>
+      </div>
+      <div class="mob-settings-row">
+        <span class="mob-settings-label">Тема</span>
+        <div class="mob-settings-opts">
+          <button class="mob-opt-btn active" onclick="setTheme('light');syncMobOpts()" id="mobThemeLight">☀️ Светлая</button>
+          <button class="mob-opt-btn" onclick="setTheme('dark');syncMobOpts()" id="mobThemeDark">🌙 Тёмная</button>
+          <button class="mob-opt-btn" onclick="setTheme('gta');syncMobOpts()" id="mobThemeGta">🎮 GTA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ HOME ============================================================ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-pill" data-i18n="hero_pill">Курсовой проект · ИКТ · Нархоз 2026</div>
+      <h1 class="hero-h1" id="heroH1">Искусственный интеллект<br><span class="hero-accent" id="heroH1Span">в повседневной жизни.</span></h1>
+      <p class="hero-sub" data-i18n="hero_sub">Исследуем, как AI меняет быт, обучение, работу и досуг. Аналитика, галерея и умные ассистенты — в одном месте.</p>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn btn-dark" onclick="showPage('studio',document.querySelectorAll('nav a')[4])" data-i18n="hero_btn1">Открыть AI Studio</button>
+        <button class="btn btn-ghost" onclick="showPage('analytics',document.querySelectorAll('nav a')[1])" data-i18n="hero_btn2">Смотреть аналитику</button>
+      </div>
+      <div class="hero-stats-row">
+        <div class="stat-item" style="text-align:center;align-items:center">
+          <span class="stat-num" style="text-align:center;width:100%;display:block">77%</span>
+          <span class="stat-label" style="text-align:center;width:100%;display:block" data-i18n="stat1">людей используют AI ежедневно</span>
+        </div>
+        <div class="stat-item" style="text-align:center;align-items:center">
+          <span class="stat-num" style="text-align:center;width:100%;display:block">$500 млрд</span>
+          <span class="stat-label" style="text-align:center;width:100%;display:block" data-i18n="stat2">рынок AI к 2030 году</span>
+        </div>
+        <div class="stat-item" style="text-align:center;align-items:center">
+          <span class="stat-num" style="text-align:center;width:100%;display:block">5</span>
+          <span class="stat-label" style="text-align:center;width:100%;display:block" data-i18n="stat3">сфер жизни под влиянием AI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="home-chart-wrap">
+    <div class="container">
+      <div class="chart-box">
+        <div class="chart-title" data-i18n="home_chart_title">Рост использования AI в повседневной жизни</div>
+        <div class="chart-sub" data-i18n="home_chart_sub">Доля населения, регулярно использующего AI-инструменты, % · Источник: Statista, McKinsey, 2024</div>
+        <div class="chart-canvas-wrap"><canvas id="homeChart" class="chart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-white py-xl">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3.5rem">
+        <h2 class="t-title" style="margin-bottom:0.75rem" data-i18n="cap_title">Что вы найдёте здесь</h2>
+        <p class="t-body" style="max-width:520px;margin:0 auto" data-i18n="cap_sub">Пять разделов о применении AI в жизни человека — от данных до живых демонстраций.</p>
+      </div>
+      <div class="cap-showcase">
+        <div class="cap-cell" onclick="showPage('analytics',document.querySelectorAll('nav a')[1])">
+          <span class="cap-cell-icon">📊</span>
+          <div class="cap-cell-title" data-i18n="cap1_title">Аналитика и данные</div>
+          <div class="cap-cell-desc" data-i18n="cap1_desc">Структурированный анализ влияния AI на быт, образование и работу. Таблица с поиском, сортировкой и фильтрами.</div>
+        </div>
+        <div class="cap-cell" onclick="showPage('savings',document.querySelectorAll('nav a')[2])">
+          <span class="cap-cell-icon">⏱️</span>
+          <div class="cap-cell-title" data-i18n="cap5_title">Калькулятор экономии</div>
+          <div class="cap-cell-desc" data-i18n="cap5_desc">Рассчитайте, сколько часов в неделю вы экономите с AI — по задачам и сферам.</div>
+        </div>
+        <div class="cap-cell" onclick="showPage('gallery',document.querySelectorAll('nav a')[3])">
+          <span class="cap-cell-icon">🎨</span>
+          <div class="cap-cell-title" data-i18n="cap2_title">Галерея и медиа</div>
+          <div class="cap-cell-desc" data-i18n="cap2_desc">AI-иллюстрации, видеоматериалы и интерактивная анимация нейронной сети по теме проекта.</div>
+        </div>
+        <div class="cap-cell" onclick="showPage('studio',document.querySelectorAll('nav a')[4])">
+          <span class="cap-cell-icon">🎯</span>
+          <div class="cap-cell-title" data-i18n="cap3_title">AI-агент рекомендаций</div>
+          <div class="cap-cell-desc" data-i18n="cap3_desc">Введите задачу — агент подберёт оптимальный AI-инструмент с объяснением и практическими советами.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark py-xl">
+    <div class="container-narrow" style="text-align:center">
+      <h2 class="t-title" style="margin-bottom:1rem;color:#f5f5f7" data-i18n="cta_title">Исследование AI начинается здесь.</h2>
+      <p class="t-body" style="margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto" data-i18n="cta_sub">Курсовой проект Университета НАРХОЗ — Школа цифровых технологий, дисциплина ИКТ.</p>
+      <button class="btn btn-blue" onclick="showPage('about',document.querySelectorAll('nav a')[5])" data-i18n="cta_btn">Подробнее о проекте</button>
+    </div>
+  </section>
+  <div id="footer-home"></div>
+</div>
+
+<!-- ============================================================ ANALYTICS ============================================================ -->
+<div class="page" id="page-analytics">
+  <section class="section-white py-xl">
+    <div class="container-narrow" style="text-align:center;margin-bottom:3.5rem">
+      <h1 class="t-title" data-i18n="an_title">AI в повседневной жизни.</h1>
+      <p class="t-body" style="margin-top:0.75rem" data-i18n="an_sub">Как технологии трансформируют ключевые сферы жизни человека</p>
+    </div>
+    <div class="container">
+      <div class="article-layout">
+        <div class="article-col">
+          <h3 data-i18n="an_h1">🏠 Быт и домашний уклад</h3>
+          <p data-i18n="an_p1a">Умные голосовые ассистенты — Siri, Google Assistant, Алиса — стали неотъемлемой частью современного дома. Они управляют устройствами «умного дома», напоминают о задачах и помогают с бытовыми вопросами в режиме реального времени.</p>
+          <p data-i18n="an_p1b">По данным Statista, 42% домохозяйств в развитых странах используют хотя бы одно AI-устройство. Роботы-пылесосы, интеллектуальные термостаты и системы безопасности с распознаванием лиц формируют экосистему комфорта.</p>
+        </div>
+        <div class="article-col">
+          <h3 data-i18n="an_h2">📚 Образование и саморазвитие</h3>
+          <p data-i18n="an_p2a">AI-репетиторы — Khan Academy Khanmigo, Duolingo Max и платформы на базе GPT-4 — персонализируют обучение под темп и стиль каждого ученика. Исследования показывают, что адаптивное обучение повышает усвоение материала на 40–60%.</p>
+          <p data-i18n="an_p2b">Инструменты вроде Grammarly и ChatGPT помогают студентам улучшать письменные работы, а системы автоматической проверки снижают нагрузку на преподавателей.</p>
+        </div>
+        <div class="article-col">
+          <h3 data-i18n="an_h3">💼 Работа и профессиональная деятельность</h3>
+          <p data-i18n="an_p3a">CoPilot в Microsoft 365, Notion AI и аналогичные инструменты экономят специалистам до 2 часов рабочего времени ежедневно, беря на себя составление писем, создание презентаций и анализ данных.</p>
+          <p data-i18n="an_p3b">По прогнозам McKinsey, к 2030 году AI-инструменты трансформируют 60% профессий, дополняя возможности специалистов, а не заменяя их.</p>
+        </div>
+        <div class="article-col">
+          <h3 data-i18n="an_h4">🎮 Досуг и развлечения</h3>
+          <p data-i18n="an_p4a">Алгоритмы рекомендаций Netflix, Spotify и YouTube анализируют поведение и предпочтения пользователей, формируя персональные ленты контента.</p>
+          <p data-i18n="an_p4b">В игровой индустрии AI-противники обучаются в реальном времени. AI-генерация изображений открывает возможности для творчества людям без художественного образования.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-line"></div>
+
+  <section class="section-pale py-lg">
+    <div class="container">
+      <div class="chart-box">
+        <div class="chart-title" data-i18n="an_chart_title">Динамика роста использования AI-технологий по сферам жизни</div>
+        <div class="chart-sub" data-i18n="an_chart_sub">Индекс проникновения AI, % пользователей · 2018–2024 · Источник: McKinsey, Statista</div>
+        <div class="chart-canvas-wrap"><canvas id="analyticsChart" class="chart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-line"></div>
+
+  <section class="section-pale" style="padding:3rem 0 4rem">
+    <div class="container">
+      <div style="margin-bottom:2rem">
+        <h2 class="section-title" data-i18n="table_title">Таблица AI-инструментов</h2>
+        <p class="section-sub" data-i18n="table_sub">Поиск, фильтрация и сортировка по любому столбцу</p>
+      </div>
+      <div class="table-controls">
+        <input type="text" class="search-input" id="tableSearch" placeholder="🔍 Поиск..." oninput="filterTable()" data-i18n-placeholder="search_ph">
+        <select class="filter-select" id="filterSphere" onchange="filterTable()">
+          <option value="" data-i18n="f_all_sphere">Все сферы</option>
+          <option data-i18n="f_byt">Быт</option>
+          <option data-i18n="f_edu">Образование</option>
+          <option data-i18n="f_work">Работа</option>
+          <option data-i18n="f_leisure">Досуг</option>
+          <option data-i18n="f_health">Здоровье</option>
+        </select>
+        <select class="filter-select" id="filterAccess" onchange="filterTable()">
+          <option value="" data-i18n="f_all_acc">Доступность</option>
+          <option data-i18n="f_high">Высокая</option>
+          <option data-i18n="f_mid">Средняя</option>
+          <option data-i18n="f_low">Низкая</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table id="aiTable">
+          <thead><tr>
+            <th onclick="sortTable(0)" data-i18n="th1">AI-инструмент</th>
+            <th onclick="sortTable(1)" data-i18n="th2">Сфера</th>
+            <th onclick="sortTable(2)" data-i18n="th3">Тип технологии</th>
+            <th onclick="sortTable(3)" data-i18n="th4">Доступность</th>
+            <th onclick="sortTable(4)" data-i18n="th5">Практическая польза</th>
+          </tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div id="footer-analytics"></div>
+</div>
+
+<!-- ============================================================ SAVINGS ============================================================ -->
+<div class="page" id="page-savings">
+  <section class="section-white py-lg">
+    <div class="container">
+      <div class="sav-hero">
+        <h1 class="t-title" style="margin-bottom:0.75rem" data-i18n="sav_title">Экономия времени с AI.</h1>
+        <p class="t-body" style="max-width:580px;margin:0 auto" data-i18n="sav_sub">Рассчитайте, сколько часов в неделю вы экономите, используя AI-инструменты вместо ручного труда.</p>
+      </div>
+
+      <!-- Summary stats (live) -->
+      <div class="sav-stats-row" id="savStatsRow">
+        <div class="sav-stat">
+          <span class="sav-stat-num" id="savStatTotal">0</span>
+          <span class="sav-stat-label" data-i18n="sav_stat1">часов сэкономлено в неделю</span>
+        </div>
+        <div class="sav-stat">
+          <span class="sav-stat-num" id="savStatPct">0%</span>
+          <span class="sav-stat-label" data-i18n="sav_stat2">экономия от времени без AI</span>
+        </div>
+        <div class="sav-stat">
+          <span class="sav-stat-num" id="savStatDays">0</span>
+          <span class="sav-stat-label" data-i18n="sav_stat3">эквивалент рабочих дней (8ч) в месяц</span>
+        </div>
+      </div>
+
+      <!-- Calculator + Result -->
+      <div class="sav-layout">
+        <!-- Left: tasks -->
+        <div>
+          <div class="sav-col-title" data-i18n="sav_calc_title">Выберите задачи и укажите время</div>
+          <div id="savTasksWrap"></div>
+        </div>
+        <!-- Right: result panel -->
+        <div>
+          <div class="sav-col-title" data-i18n="sav_result_title">Результат расчёта</div>
+          <div class="sav-result-panel">
+            <div class="sav-result-title" data-i18n="sav_weekly">НЕДЕЛЯ</div>
+            <div class="sav-result-row">
+              <span class="sav-result-label" data-i18n="sav_without">Без AI</span>
+              <span class="sav-result-val" id="resWeekNoAI">0 ч</span>
+            </div>
+            <div class="sav-result-row">
+              <span class="sav-result-label" data-i18n="sav_with">С AI</span>
+              <span class="sav-result-val" id="resWeekAI">0 ч</span>
+            </div>
+            <div class="sav-result-row">
+              <span class="sav-result-label" data-i18n="sav_saved">Сэкономлено</span>
+              <span class="sav-result-val green" id="resWeekSaved">0 ч</span>
+            </div>
+            <div class="sav-result-big">
+              <div class="sav-result-big-num" id="resBigNum">0 ч</div>
+              <div class="sav-result-big-label" data-i18n="sav_per_week">в неделю с AI</div>
+            </div>
+            <div class="sav-time-breakdown">
+              <div class="sav-time-cell">
+                <span class="sav-time-cell-val" id="resMonthSaved">0 ч</span>
+                <span class="sav-time-cell-label" data-i18n="sav_month">в месяц</span>
+              </div>
+              <div class="sav-time-cell">
+                <span class="sav-time-cell-val" id="resSemSaved">0 ч</span>
+                <span class="sav-time-cell-label" data-i18n="sav_semester">за семестр</span>
+              </div>
+              <div class="sav-time-cell">
+                <span class="sav-time-cell-val" id="resDaysSaved">0 д</span>
+                <span class="sav-time-cell-label" data-i18n="sav_workdays">рабочих дней</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="sav-chart-wrap">
+        <div class="chart-box">
+          <div class="chart-title" data-i18n="sav_chart_title">Сравнение затрат времени: без AI и с AI</div>
+          <div class="chart-sub" data-i18n="sav_chart_sub">Часов в неделю по выбранным задачам</div>
+          <div class="chart-canvas-wrap"><canvas id="savingsChart" class="chart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-line"></div>
+
+  <!-- Log -->
+  <section class="section-pale py-lg">
+    <div class="container">
+      <div style="margin-bottom:1.5rem">
+        <h2 class="section-title" data-i18n="sav_log_title">Журнал экономии</h2>
+        <p class="section-sub" data-i18n="sav_log_sub">Добавляйте собственные кейсы и отслеживайте суммарную экономию</p>
+      </div>
+      <div class="sav-log-wrap">
+        <div class="sav-log-header">
+          <span class="sav-log-title" data-i18n="sav_log_add">Добавить запись</span>
+          <button class="btn btn-sm btn-danger" onclick="clearLog()" data-i18n="sav_log_clear">Очистить журнал</button>
+        </div>
+        <div class="sav-log-form">
+          <div class="sav-log-form-field">
+            <label data-i18n="sav_log_task">Задача</label>
+            <input type="text" id="logTask" data-i18n-placeholder="sav_log_task_ph">
+          </div>
+          <div class="sav-log-form-field">
+            <label data-i18n="sav_log_sphere">Сфера</label>
+            <select id="logSphere">
+              <option data-i18n="sphere_edu">Образование</option>
+              <option data-i18n="sphere_work">Работа</option>
+              <option data-i18n="sphere_creative">Творчество</option>
+              <option data-i18n="sphere_home">Быт</option>
+              <option data-i18n="sphere_health">Здоровье</option>
+              <option data-i18n="sphere_leisure">Досуг</option>
+            </select>
+          </div>
+          <div class="sav-log-form-field">
+            <label data-i18n="sav_log_hrs_manual">Часов без AI</label>
+            <input type="number" id="logHrsManual" min="0.1" max="100" step="0.5" value="2">
+          </div>
+          <div class="sav-log-form-field">
+            <label data-i18n="sav_log_hrs_ai">Часов с AI</label>
+            <input type="number" id="logHrsAI" min="0.1" max="100" step="0.5" value="0.5">
+          </div>
+          <div class="sav-log-form-field" style="justify-content:flex-end">
+            <label>&nbsp;</label>
+            <button class="btn btn-blue btn-sm" onclick="addLogEntry()" data-i18n="sav_log_btn">Добавить</button>
+          </div>
+        </div>
+        <div class="sav-log-list" id="savLogList"></div>
+        <div class="sav-log-total">
+          <span class="sav-log-total-label" data-i18n="sav_log_total">Итого сэкономлено:</span>
+          <span class="sav-log-total-val" id="savLogTotal">0 ч</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="footer-savings"></div>
+</div>
+
+<!-- ============================================================ GALLERY ============================================================ -->
+<div class="page" id="page-gallery">
+  <section class="section-white py-xl">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3rem">
+        <h1 class="t-title" style="margin-bottom:0.75rem" data-i18n="gal_title">Галерея AI-иллюстраций.</h1>
+        <p class="t-body" data-i18n="gal_sub">Визуализация концепций искусственного интеллекта — создано с помощью Midjourney и DALL·E</p>
+      </div>
+      <div class="gallery-filters" id="galleryFilters"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+  <div class="divider-line"></div>
+  <section class="section-pale py-lg">
+    <div class="container">
+      <div style="margin-bottom:2rem">
+        <h2 class="section-title" data-i18n="media_title">Медиа-раздел</h2>
+        <p class="section-sub" data-i18n="media_sub">Видеоматериалы, созданные и подобранные с помощью AI, и интерактивная анимация</p>
+      </div>
+      <div class="media-grid">
+        <a class="media-card video-link-card" href="https://www.youtube.com/watch?v=RzkD_rTEBYs" target="_blank" rel="noopener">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#0f0c29,#302b63,#24243e)">
+            <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%"><defs><radialGradient id="vg1" cx="30%" cy="40%" r="60%"><stop offset="0%" stop-color="#7c4dff" stop-opacity="0.5"/><stop offset="100%" stop-color="#7c4dff" stop-opacity="0"/></radialGradient></defs><rect width="480" height="270" fill="url(#vg1)"/><g opacity="0.4" stroke="#b388ff" stroke-width="1" fill="none"><circle cx="140" cy="135" r="60"/><circle cx="140" cy="135" r="40"/><circle cx="140" cy="135" r="20"/><line x1="140" y1="75" x2="260" y2="60"/><line x1="140" y1="195" x2="260" y2="210"/><line x1="200" y1="135" x2="260" y2="100"/><line x1="200" y1="135" x2="260" y2="135"/><line x1="200" y1="135" x2="260" y2="170"/></g><g fill="#b388ff" opacity="0.8"><circle cx="260" cy="60" r="6"/><circle cx="260" cy="100" r="6"/><circle cx="260" cy="135" r="8"/><circle cx="260" cy="170" r="6"/><circle cx="260" cy="210" r="6"/></g><text x="380" y="130" fill="white" font-size="13" font-family="Inter,sans-serif" opacity="0.9" font-weight="600">AI в жизни</text></svg>
+            <div class="play-btn-overlay"><div class="play-btn">▶</div></div>
+            <div class="yt-badge">YouTube</div>
+          </div>
+          <div class="media-info">
+            <div class="media-title" data-i18n="vid1_title">ИИ в повседневной жизни — объяснение</div>
+            <div class="media-desc" data-i18n="vid1_desc">Как нейронные сети лежат в основе голосовых ассистентов, рекомендаций и умных устройств.</div>
+          </div>
+        </a>
+        <a class="media-card video-link-card" href="https://youtu.be/iPwk-ye2F-g?si=m_AuI79ikylA2eUz" target="_blank" rel="noopener">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#1a0a00,#4a1200,#cc3300)">
+            <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%"><defs><radialGradient id="vg2" cx="40%" cy="50%" r="55%"><stop offset="0%" stop-color="#ff6d00" stop-opacity="0.45"/><stop offset="100%" stop-color="#ff6d00" stop-opacity="0"/></radialGradient></defs><rect width="480" height="270" fill="url(#vg2)"/><circle cx="180" cy="130" r="70" fill="none" stroke="#ff8c42" stroke-width="1.5" opacity="0.3"/><circle cx="180" cy="130" r="50" fill="none" stroke="#ff8c42" stroke-width="1.5" opacity="0.5"/><circle cx="180" cy="130" r="32" fill="#ff6d00" opacity="0.85"/><rect x="170" y="112" width="20" height="28" rx="10" fill="white"/><path d="M160,135 Q160,155 180,155 Q200,155 200,135" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/><line x1="180" y1="155" x2="180" y2="167" stroke="white" stroke-width="2.5"/><line x1="168" y1="167" x2="192" y2="167" stroke="white" stroke-width="2.5"/><text x="310" y="110" fill="white" font-size="20" font-family="Inter,sans-serif" font-weight="700" opacity="0.95">Алиса</text><text x="310" y="135" fill="#ffb74d" font-size="12" font-family="Inter,sans-serif" opacity="0.9">Яндекс AI</text></svg>
+            <div class="play-btn-overlay"><div class="play-btn">▶</div></div>
+            <div class="yt-badge">YouTube</div>
+          </div>
+          <div class="media-info">
+            <div class="media-title" data-i18n="vid2_title">Как работает Яндекс Алиса</div>
+            <div class="media-desc" data-i18n="vid2_desc">Устройство AI-голосового ассистента: распознавание речи, нейросетевая обработка и умные ответы.</div>
+          </div>
+        </a>
+      </div>
+      <div style="margin-top:16px">
+        <div class="media-card">
+          <div class="anim-canvas" style="aspect-ratio:21/6"><canvas id="aiCanvas"></canvas></div>
+          <div class="media-info">
+            <div class="media-title" data-i18n="anim_title">AI-нейронная сеть — интерактивная анимация</div>
+            <div class="media-desc" data-i18n="anim_desc">Визуализация работы нейронной сети в реальном времени: узлы, соединения и активация сигналов.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="footer-gallery"></div>
+</div>
+<div class="modal-overlay" id="galleryModal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+  </div>
+</div>
+
+<!-- ============================================================ AI STUDIO ============================================================ -->
+<div class="page" id="page-studio">
+  <section class="section-white py-xl">
+    <div class="container-narrow" style="text-align:center;margin-bottom:3.5rem">
+      <h1 class="t-title" style="margin-bottom:0.75rem">AI Studio.</h1>
+      <p class="t-body" data-i18n="studio_sub">Агент рекомендаций и чат-бот для вопросов о проекте и об AI</p>
+    </div>
+    <div class="container">
+      <div class="studio-two">
+        <div class="agent-card">
+          <div class="agent-header">
+            <div class="agent-icon">🎯</div>
+            <div>
+              <div class="agent-title" data-i18n="agent_title">AI-агент рекомендаций</div>
+              <div class="agent-subtitle" data-i18n="agent_sub">Опишите задачу — получите подборку лучших AI-инструментов</div>
+            </div>
+          </div>
+          <div class="agent-form">
+            <div>
+              <label data-i18n="agent_sphere_label">Сфера задачи</label>
+              <select id="agentSphere">
+                <option value="" data-i18n="agent_choose">— Выберите —</option>
+                <option data-i18n="sphere_edu">Образование</option>
+                <option data-i18n="sphere_work">Работа</option>
+                <option data-i18n="sphere_creative">Творчество</option>
+                <option data-i18n="sphere_home">Быт</option>
+                <option data-i18n="sphere_health">Здоровье</option>
+                <option data-i18n="sphere_leisure">Досуг</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="agent_level_label">Уровень навыков</label>
+              <select id="agentLevel">
+                <option value="начинающий" data-i18n="level_beg">Начинающий</option>
+                <option value="средний" data-i18n="level_mid">Средний</option>
+                <option value="продвинутый" data-i18n="level_adv">Продвинутый</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="agent_task_label">Опишите задачу (необязательно)</label>
+              <textarea id="agentTask" rows="3" data-i18n-placeholder="agent_task_ph"></textarea>
+            </div>
+            <button class="btn btn-dark" onclick="runAgent()" style="align-self:flex-start" data-i18n="agent_btn">Получить рекомендацию</button>
+          </div>
+          <div class="agent-result" id="agentResult">
+            <div class="result-title" data-i18n="result_title">Персональные рекомендации</div>
+            <div class="result-body" id="agentResultBody"></div>
+          </div>
+        </div>
+        <div class="chatbot-card">
+          <div class="chat-header-bar">
+            <div class="agent-icon" style="background:var(--blue)">💬</div>
+            <div>
+              <div class="agent-title" data-i18n="chat_title">Чат-бот</div>
+              <div class="agent-subtitle" data-i18n="chat_sub">Вопросы о проекте и о применении AI в жизни</div>
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">
+              <div class="msg-avatar">🤖</div>
+              <div class="msg-bubble" data-i18n="chat_welcome">Привет! Я AI-ассистент проекта. Задайте вопрос об искусственном интеллекте в быту, образовании, работе или досуге — постараюсь дать развёрнутый ответ.</div>
+            </div>
+          </div>
+          <div class="chat-chips" id="chatChips">
+            <button class="chat-chip" onclick="sendChip(this)">🏠 AI в быту</button>
+            <button class="chat-chip" onclick="sendChip(this)">📚 AI в образовании</button>
+            <button class="chat-chip" onclick="sendChip(this)">💼 AI на работе</button>
+            <button class="chat-chip" onclick="sendChip(this)">🤖 Что такое AI?</button>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" class="chat-input" id="chatInput" data-i18n-placeholder="chat_ph" onkeydown="if(event.key==='Enter')sendChat()">
+            <button class="chat-send-btn" onclick="sendChat()" data-i18n="chat_send_btn">Отправить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="footer-studio"></div>
+</div>
+
+<!-- ============================================================ ABOUT ============================================================ -->
+<div class="page" id="page-about">
+  <section class="about-intro">
+    <div class="container-narrow">
+      <h1 class="t-title" style="margin-bottom:1rem" data-i18n="about_title">О проекте.</h1>
+      <p class="t-body" style="max-width:580px;margin:0 auto" data-i18n="about_intro_p">Курсовой проект по дисциплине «Информационно-коммуникационные технологии» Университета НАРХОЗ. Тема №8 — интерактивный мультимедийный веб-сайт о применении AI-технологий в жизни человека.</p>
+    </div>
+  </section>
+  <div class="divider-line"></div>
+  <section class="section-pale py-lg">
+    <div class="container">
+      <div style="margin-bottom:2rem;text-align:center">
+        <h2 class="section-title" data-i18n="about_method_title">Цели, методология и выводы</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-block">
+          <h3 data-i18n="ab1_title">Цели проекта</h3>
+          <ul>
+            <li data-i18n="ab1_1">Исследовать влияние AI-технологий на ключевые сферы жизни</li>
+            <li data-i18n="ab1_2">Разработать интерактивный мультимедийный ресурс с AI-компонентами</li>
+            <li data-i18n="ab1_3">Провести сравнительный анализ AI-инструментов по сферам применения</li>
+            <li data-i18n="ab1_4">Создать образовательный контент на русском языке</li>
+            <li data-i18n="ab1_5">Продемонстрировать навыки веб-разработки и работы с AI API</li>
+          </ul>
+        </div>
+        <div class="about-block">
+          <h3 data-i18n="ab2_title">Методология</h3>
+          <ul>
+            <li data-i18n="ab2_1">Анализ публикаций и отраслевых отчётов (Statista, McKinsey, Gartner)</li>
+            <li data-i18n="ab2_2">Систематизация AI-инструментов по категориям и сферам</li>
+            <li data-i18n="ab2_3">Прототипирование и разработка интерактивных компонентов</li>
+            <li data-i18n="ab2_4">Интеграция AI API для функциональных ассистентов</li>
+            <li data-i18n="ab2_5">Юзабилити-тестирование и итеративное улучшение</li>
+          </ul>
+        </div>
+        <div class="about-block">
+          <h3 data-i18n="ab3_title">Технологии</h3>
+          <ul>
+            <li>HTML5 / CSS3</li><li>Vanilla JavaScript</li>
+            <li>Anthropic Claude API</li><li>Canvas API</li><li>Chart.js</li>
+          </ul>
+        </div>
+        <div class="about-block">
+          <h3 data-i18n="ab4_title">Ключевые выводы</h3>
+          <ul>
+            <li data-i18n="ab4_1">AI-инструменты доступны каждому — большинство имеют freemium-модель</li>
+            <li data-i18n="ab4_2">Наибольший эффект AI даёт в образовании и профессиональной деятельности</li>
+            <li data-i18n="ab4_3">«Человек + AI» превосходит по результатам любую из сторон по отдельности</li>
+            <li data-i18n="ab4_4">Казахстан активно развивает AI-инфраструктуру: Astana Hub, цифровые программы МОН</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider-line"></div>
+  <section class="section-white py-lg">
+    <div class="container">
+      <div style="margin-bottom:2rem;text-align:center">
+        <h2 class="section-title" data-i18n="team_title">Команда проекта</h2>
+        <p class="section-sub" style="margin:0 auto" data-i18n="team_sub">Студенты программы Digital Engineering, Школа цифровых технологий, Нархоз</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">👨‍💻</div>
+          <div class="team-name">Абдуллаев Амир</div>
+          <div class="team-role" data-i18n="t1_role">Аналитика, дизайн и контент</div>
+          <ul class="team-tasks">
+            <li data-i18n="t1_1">Анализ темы проекта</li>
+            <li data-i18n="t1_2">Проектирование структуры и дизайна сайта</li>
+            <li data-i18n="t1_3">Написание аналитического текста</li>
+            <li data-i18n="t1_4">Создание презентации на основе сайта</li>
+            <li data-i18n="t1_5">Проверка и тестирование сайта</li>
+          </ul>
+          <div class="tech-tags"><span class="tech-tag">UI/UX</span><span class="tech-tag">Аналитика</span><span class="tech-tag">PowerPoint</span></div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👨‍🔬</div>
+          <div class="team-name">Абдумалик Алдияр</div>
+          <div class="team-role" data-i18n="t2_role">Разработка и мультимедиа</div>
+          <ul class="team-tasks">
+            <li data-i18n="t2_1">Сбор и обработка данных</li>
+            <li data-i18n="t2_2">Создание динамической таблицы</li>
+            <li data-i18n="t2_3">Генерация изображений и интерактивной анимации</li>
+            <li data-i18n="t2_4">Создание фоновой музыки</li>
+            <li data-i18n="t2_5">Разработка AI-агента и чат-бота</li>
+            <li data-i18n="t2_6">Создание отчёта по проекту</li>
+          </ul>
+          <div class="tech-tags"><span class="tech-tag">JavaScript</span><span class="tech-tag">AI API</span><span class="tech-tag">Suno</span></div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👨‍🏫</div>
+          <div class="team-name">Батырхан С.К.</div>
+          <div class="team-role" data-i18n="t3_role">Руководитель проекта</div>
+          <ul class="team-tasks">
+            <li data-i18n="t3_1">Постановка целей и задач проекта</li>
+            <li data-i18n="t3_2">Научное руководство исследованием</li>
+            <li data-i18n="t3_3">Оценка и рецензирование работы</li>
+            <li data-i18n="t3_4">Старший преподаватель Школы цифровых технологий</li>
+          </ul>
+          <div class="tech-tags"><span class="tech-tag">ИКТ</span><span class="tech-tag">Digital Engineering</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="footer-about"></div>
+</div>
+
+<template id="footer-tpl">
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo" data-i18n="footer_logo">ИИ в повседневной жизни</div>
+        <div class="footer-uni">УНИВЕРСИТЕТ НАРХОЗ<br>Школа цифровых технологий</div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_discipline_h">Дисциплина</h4>
+        <span data-i18n="footer_discipline">«Информационно-коммуникационные технологии» (ICT)</span>
+        <span style="margin-top:0.4rem" data-i18n="footer_prog">Образовательная программа: Digital Engineering</span>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_authors_h">Выполнили</h4>
+        <span>Абдуллаев Амир, Абдумалик Алдияр</span>
+        <span style="margin-top:0.4rem" data-i18n="footer_advisor">Руководитель: Батырхан С.К.,<br>старший преподаватель ШЦТ</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Алматы, 2026 — Университет НАРХОЗ</span>
+      <span data-i18n="footer_project">Курсовой проект · Тема №8 · ИКТ</span>
+    </div>
+  </footer>
+</template>
+
+<script>
+// ====================== i18n ======================
+const i18n = {
+  ru: {
+    logo:'ИИ в жизни', nav_home:'Главная', nav_analytics:'Аналитика',
+    nav_savings:'Экономия', nav_gallery:'Галерея', nav_about:'О проекте',
+    hero_pill:'Курсовой проект · ИКТ · Нархоз 2026',
+    hero_h1:'Искусственный интеллект', hero_h1_span:'в повседневной жизни.',
+    hero_sub:'Исследуем, как AI меняет быт, обучение, работу и досуг. Аналитика, галерея и умные ассистенты — в одном месте.',
+    hero_btn1:'Открыть AI Studio', hero_btn2:'Смотреть аналитику',
+    stat1:'людей используют AI ежедневно', stat2:'рынок AI к 2030 году', stat3:'сфер жизни под влиянием AI',
+    home_chart_title:'Рост использования AI в повседневной жизни',
+    home_chart_sub:'Доля населения, регулярно использующего AI-инструменты, % · Statista, McKinsey, 2024',
+    cap_title:'Что вы найдёте здесь', cap_sub:'Пять разделов о применении AI в жизни человека.',
+    cap1_title:'Аналитика и данные', cap1_desc:'Структурированный анализ влияния AI на быт, образование и работу. Таблица с поиском, сортировкой и фильтрами.',
+    cap5_title:'Калькулятор экономии', cap5_desc:'Рассчитайте, сколько часов в неделю вы экономите с AI — по задачам и сферам.',
+    cap2_title:'Галерея и медиа', cap2_desc:'AI-иллюстрации, видеоматериалы и интерактивная анимация нейронной сети.',
+    cap3_title:'AI-агент рекомендаций', cap3_desc:'Введите задачу — агент подберёт оптимальный AI-инструмент.',
+    cap4_title:'Интерактивный чат-бот', cap4_desc:'Задайте вопрос об AI — получите развёрнутый ответ.',
+    cta_title:'Исследование AI начинается здесь.', cta_sub:'Курсовой проект Университета НАРХОЗ — Школа цифровых технологий, дисциплина ИКТ.',
+    cta_btn:'Подробнее о проекте',
+    an_title:'AI в повседневной жизни.', an_sub:'Как технологии трансформируют ключевые сферы жизни человека',
+    an_h1:'🏠 Быт и домашний уклад', an_p1a:'Умные голосовые ассистенты — Siri, Google Assistant, Алиса — стали неотъемлемой частью современного дома.', an_p1b:'По данным Statista, 42% домохозяйств в развитых странах используют хотя бы одно AI-устройство.',
+    an_h2:'📚 Образование и саморазвитие', an_p2a:'AI-репетиторы — Khan Academy Khanmigo, Duolingo Max — персонализируют обучение. Адаптивное обучение повышает усвоение материала на 40–60%.', an_p2b:'Grammarly и ChatGPT помогают студентам улучшать письменные работы.',
+    an_h3:'💼 Работа и профессиональная деятельность', an_p3a:'Microsoft Copilot и Notion AI экономят специалистам до 2 часов рабочего времени ежедневно.', an_p3b:'По прогнозам McKinsey, к 2030 году AI трансформирует 60% профессий.',
+    an_h4:'🎮 Досуг и развлечения', an_p4a:'Алгоритмы Netflix, Spotify и YouTube формируют персональные ленты контента.', an_p4b:'AI-генерация изображений открывает возможности для творчества без художественного образования.',
+    an_chart_title:'Динамика роста использования AI-технологий по сферам жизни',
+    an_chart_sub:'Индекс проникновения AI, % пользователей · 2018–2024 · McKinsey, Statista',
+    table_title:'Таблица AI-инструментов', table_sub:'Поиск, фильтрация и сортировка по любому столбцу',
+    search_ph:'🔍 Поиск...', f_all_sphere:'Все сферы', f_byt:'Быт', f_edu:'Образование', f_work:'Работа', f_leisure:'Досуг', f_health:'Здоровье',
+    f_all_acc:'Доступность', f_high:'Высокая', f_mid:'Средняя', f_low:'Низкая',
+    th1:'AI-инструмент', th2:'Сфера', th3:'Тип технологии', th4:'Доступность', th5:'Практическая польза',
+    // savings
+    sav_title:'Экономия времени с AI.', sav_sub:'Рассчитайте, сколько часов в неделю вы экономите, используя AI-инструменты вместо ручного труда.',
+    sav_stat1:'часов сэкономлено в неделю', sav_stat2:'экономия от времени без AI', sav_stat3:'эквивалент рабочих дней (8ч) в месяц',
+    sav_calc_title:'Выберите задачи и укажите время', sav_result_title:'Результат расчёта',
+    sav_weekly:'НЕДЕЛЯ', sav_without:'Без AI', sav_with:'С AI', sav_saved:'Сэкономлено',
+    sav_per_week:'в неделю с AI', sav_month:'в месяц', sav_semester:'за семестр', sav_workdays:'рабочих дней',
+    sav_chart_title:'Сравнение затрат времени: без AI и с AI', sav_chart_sub:'Часов в неделю по выбранным задачам',
+    sav_log_title:'Журнал экономии', sav_log_sub:'Добавляйте собственные кейсы и отслеживайте суммарную экономию',
+    sav_log_add:'Добавить запись', sav_log_clear:'Очистить журнал',
+    sav_log_task:'Задача', sav_log_task_ph:'Например: написание эссе...',
+    sav_log_sphere:'Сфера', sav_log_hrs_manual:'Часов без AI', sav_log_hrs_ai:'Часов с AI',
+    sav_log_btn:'Добавить', sav_log_total:'Итого сэкономлено:',
+    sav_hrs_no_ai:'ч без AI', sav_hrs_slider:'ч в неделю',
+    // gallery
+    gal_title:'Галерея AI-иллюстраций.', gal_sub:'Визуализация концепций искусственного интеллекта — создано с помощью Midjourney и DALL·E',
+    media_title:'Медиа-раздел', media_sub:'Видеоматериалы и интерактивная анимация',
+    vid1_title:'ИИ в повседневной жизни — объяснение', vid1_desc:'Как нейронные сети лежат в основе голосовых ассистентов и рекомендаций.',
+    vid2_title:'Как работает Яндекс Алиса', vid2_desc:'Распознавание речи, нейросетевая обработка и умные ответы.',
+    anim_title:'AI-нейронная сеть — интерактивная анимация', anim_desc:'Визуализация работы нейронной сети в реальном времени.',
+    studio_sub:'Агент рекомендаций и чат-бот для вопросов о проекте и об AI',
+    agent_title:'AI-агент рекомендаций', agent_sub:'Опишите задачу — получите подборку лучших AI-инструментов',
+    agent_sphere_label:'Сфера задачи', agent_choose:'— Выберите —',
+    sphere_edu:'Образование', sphere_work:'Работа', sphere_creative:'Творчество', sphere_home:'Быт', sphere_health:'Здоровье', sphere_leisure:'Досуг',
+    agent_level_label:'Уровень навыков', level_beg:'Начинающий', level_mid:'Средний', level_adv:'Продвинутый',
+    agent_task_label:'Опишите задачу (необязательно)', agent_task_ph:'Например: хочу улучшить письменный английский...',
+    agent_btn:'Получить рекомендацию', result_title:'Персональные рекомендации',
+    chat_title:'Чат-бот', chat_sub:'Вопросы о проекте и о применении AI в жизни',
+    chat_welcome:'Привет! Я AI-ассистент проекта. Задайте вопрос об AI в быту, образовании, работе или досуге.',
+    chat_ph:'Напишите вопрос об AI...', chat_send_btn:'Отправить',
+    about_title:'О проекте.', about_intro_p:'Курсовой проект по дисциплине «ИКТ» Университета НАРХОЗ. Тема №8.',
+    about_method_title:'Цели, методология и выводы',
+    ab1_title:'Цели проекта', ab1_1:'Исследовать влияние AI-технологий', ab1_2:'Разработать интерактивный ресурс с AI-компонентами', ab1_3:'Провести сравнительный анализ AI-инструментов', ab1_4:'Создать образовательный контент', ab1_5:'Продемонстрировать навыки веб-разработки',
+    ab2_title:'Методология', ab2_1:'Анализ отчётов Statista, McKinsey, Gartner', ab2_2:'Систематизация AI-инструментов', ab2_3:'Прототипирование компонентов', ab2_4:'Интеграция AI API', ab2_5:'Юзабилити-тестирование',
+    ab3_title:'Технологии', ab4_title:'Ключевые выводы',
+    ab4_1:'AI-инструменты доступны каждому', ab4_2:'Наибольший эффект в образовании и работе', ab4_3:'«Человек + AI» превосходит каждого по отдельности', ab4_4:'Казахстан активно развивает AI-инфраструктуру',
+    team_title:'Команда проекта', team_sub:'Digital Engineering, Школа цифровых технологий, Нархоз',
+    t1_role:'Аналитика, дизайн и контент', t1_1:'Анализ темы проекта', t1_2:'Проектирование структуры и дизайна', t1_3:'Написание аналитического текста', t1_4:'Создание презентации', t1_5:'Проверка и тестирование',
+    t2_role:'Разработка и мультимедиа', t2_1:'Сбор и обработка данных', t2_2:'Создание динамической таблицы', t2_3:'Генерация изображений и анимации', t2_4:'Создание фоновой музыки', t2_5:'Разработка AI-агента и чат-бота', t2_6:'Создание отчёта',
+    t3_role:'Руководитель проекта', t3_1:'Постановка целей и задач', t3_2:'Научное руководство', t3_3:'Оценка и рецензирование', t3_4:'Старший преподаватель ШЦТ',
+    footer_logo:'ИИ в повседневной жизни', footer_discipline_h:'Дисциплина',
+    footer_discipline:'«Информационно-коммуникационные технологии» (ICT)',
+    footer_prog:'Образовательная программа: Digital Engineering', footer_authors_h:'Выполнили',
+    footer_advisor:'Руководитель: Батырхан С.К., старший преподаватель ШЦТ',
+    footer_project:'Курсовой проект · Тема №8 · ИКТ',
+  },
+  kz:{
+    logo:'AI өмірде', nav_home:'Басты бет', nav_analytics:'Аналитика',
+    nav_savings:'Үнемдеу', nav_gallery:'Галерея', nav_about:'Жоба туралы',
+    hero_pill:'Курстық жоба · АКТ · Нархоз 2026',
+    hero_h1:'Жасанды интеллект', hero_h1_span:'күнделікті өмірде.',
+    hero_sub:'AI қалай өзгертетінін зерттейміз: тұрмыс, оқу, жұмыс және демалыс.',
+    hero_btn1:'AI Studio ашу', hero_btn2:'Аналитиканы қарау',
+    stat1:'адам күнделікті AI қолданады', stat2:'AI нарығы 2030 жылға', stat3:'өмір саласы AI ықпалында',
+    home_chart_title:'Күнделікті өмірде AI пайдаланудың өсуі',
+    home_chart_sub:'AI қолданатын халық үлесі, % · Statista, McKinsey, 2024',
+    cap_title:'Мұнда не табасыз', cap_sub:'AI пайдалану туралы бес бөлім.',
+    cap1_title:'Аналитика және деректер', cap1_desc:'AI-ның тұрмыс, білім және жұмысқа әсерін талдау.',
+    cap5_title:'Үнемдеу калькуляторы', cap5_desc:'AI арқылы аптасына қанша сағат үнемдейтіңізді есептеңіз.',
+    cap2_title:'Галерея және медиа', cap2_desc:'AI-иллюстрациялар, бейне және нейрон желісінің анимациясы.',
+    cap3_title:'AI-агент ұсыныстары', cap3_desc:'Тапсырманы сипаттаңыз — агент ең жақсы AI-құралды ұсынады.',
+    cap4_title:'Интерактивті чат-бот', cap4_desc:'AI туралы сұрақ қойыңыз — толық жауап аласыз.',
+    cta_title:'AI зерттеу осы жерден басталады.', cta_sub:'НАРХОЗ Университеті — Цифрлық технологиялар мектебі, АКТ пәні.',
+    cta_btn:'Жоба туралы толығырақ',
+    an_title:'Күнделікті өмірдегі AI.', an_sub:'Технологиялар адам өмірінің негізгі салаларын қалай өзгертеді',
+    an_h1:'🏠 Тұрмыс', an_p1a:'Siri, Google Assistant, Алиса сияқты дауысты көмекшілер үйді басқарады.', an_p1b:'Statista деректері бойынша дамыған елдерде үй шаруашылықтарының 42% AI-құрылғысын пайдаланады.',
+    an_h2:'📚 Білім', an_p2a:'Duolingo Max, Khanmigo оқуды жекелендіреді.', an_p2b:'ChatGPT студенттерге жазба жұмыстарын жетілдіруге көмектеседі.',
+    an_h3:'💼 Жұмыс', an_p3a:'Microsoft Copilot маманға күніне 2 сағатқа дейін үнемдейді.', an_p3b:'McKinsey болжамы бойынша 2030 жылға дейін AI 60% мамандықты өзгертеді.',
+    an_h4:'🎮 Демалыс', an_p4a:'Netflix, Spotify алгоритмдері жекелендірілген контент жасайды.', an_p4b:'AI-сурет генерациясы шығармашылыққа жаңа мүмкіндіктер ашады.',
+    an_chart_title:'Өмір салалары бойынша AI пайдаланудың динамикасы',
+    an_chart_sub:'AI ену индексі, % · 2018–2024 · McKinsey, Statista',
+    table_title:'AI-құралдары кестесі', table_sub:'Кез келген баған бойынша іздеу, сүзу және сұрыптау',
+    search_ph:'🔍 Іздеу...', f_all_sphere:'Барлық салалар', f_byt:'Тұрмыс', f_edu:'Білім', f_work:'Жұмыс', f_leisure:'Демалыс', f_health:'Денсаулық',
+    f_all_acc:'Қолжетімділік', f_high:'Жоғары', f_mid:'Орта', f_low:'Төмен',
+    th1:'AI-құрал', th2:'Сала', th3:'Технология түрі', th4:'Қолжетімділік', th5:'Практикалық пайда',
+    sav_title:'AI-мен уақытты үнемдеу.', sav_sub:'AI-құралдарды пайдалану арқылы аптасына қанша сағат үнемдейтіңізді есептеңіз.',
+    sav_stat1:'апта сайын үнемделген сағат', sav_stat2:'AI-сыз уақыттан үнемдеу', sav_stat3:'айына жұмыс күндері баламасы (8ч)',
+    sav_calc_title:'Тапсырмаларды таңдаңыз және уақытты көрсетіңіз', sav_result_title:'Есептеу нәтижесі',
+    sav_weekly:'АПТА', sav_without:'AI-сыз', sav_with:'AI-мен', sav_saved:'Үнемделді',
+    sav_per_week:'апта сайын AI-мен', sav_month:'айына', sav_semester:'семестрге', sav_workdays:'жұмыс күні',
+    sav_chart_title:'Уақыт шығыны салыстыруы: AI-сыз және AI-мен', sav_chart_sub:'Таңдалған тапсырмалар бойынша аптасына сағат',
+    sav_log_title:'Үнемдеу журналы', sav_log_sub:'Өз кейстеріңізді қосыңыз және жалпы үнемдеуді қадағалаңыз',
+    sav_log_add:'Жазба қосу', sav_log_clear:'Журналды тазалау',
+    sav_log_task:'Тапсырма', sav_log_task_ph:'Мысалы: эссе жазу...',
+    sav_log_sphere:'Сала', sav_log_hrs_manual:'AI-сыз сағат', sav_log_hrs_ai:'AI-мен сағат',
+    sav_log_btn:'Қосу', sav_log_total:'Барлығы үнемделді:',
+    sav_hrs_no_ai:'ч AI-сыз', sav_hrs_slider:'ч/апта',
+    gal_title:'AI-иллюстрациялар галереясы.', gal_sub:'Жасанды интеллект тұжырымдамаларын визуализациялау — Midjourney және DALL·E',
+    media_title:'Медиа бөлімі', media_sub:'Бейнематериалдар және интерактивті анимация',
+    vid1_title:'Күнделікті өмірдегі ЖИ', vid1_desc:'Нейрон желілері дауысты көмекшілердің негізі.',
+    vid2_title:'Яндекс Алиса қалай жұмыс істейді', vid2_desc:'Дауысты тану, нейрон өңдеу және ақылды жауаптар.',
+    anim_title:'AI нейрон желісі — интерактивті анимация', anim_desc:'Нейрон желісі жұмысын нақты уақытта визуализациялау.',
+    studio_sub:'Ұсыныс агенті және чат-бот',
+    agent_title:'AI-ұсыныс агенті', agent_sub:'Тапсырманы сипаттаңыз — ең жақсы AI-құралдарды алыңыз',
+    agent_sphere_label:'Тапсырма саласы', agent_choose:'— Таңдаңыз —',
+    sphere_edu:'Білім', sphere_work:'Жұмыс', sphere_creative:'Шығармашылық', sphere_home:'Тұрмыс', sphere_health:'Денсаулық', sphere_leisure:'Демалыс',
+    agent_level_label:'Дағды деңгейі', level_beg:'Жаңадан бастаушы', level_mid:'Орта деңгей', level_adv:'Жетілдірілген',
+    agent_task_label:'Тапсырманы сипаттаңыз (міндетті емес)', agent_task_ph:'Мысалы: ағылшын жазуымды жетілдіргім келеді...',
+    agent_btn:'Ұсыныс алу', result_title:'Жеке ұсыныстар',
+    chat_title:'Чат-бот', chat_sub:'Жоба және AI қолдану туралы сұрақтар',
+    chat_welcome:'Сәлем! Мен жоба AI-көмекшісімін. AI туралы сұрақ қойыңыз.',
+    chat_ph:'AI туралы сұрақ жазыңыз...', chat_send_btn:'Жіберу',
+    about_title:'Жоба туралы.', about_intro_p:'НАРХОЗ Университетінің «АКТ» пәні бойынша курстық жоба. №8 тақырып.',
+    about_method_title:'Мақсаттар, әдістеме және қорытындылар',
+    ab1_title:'Жоба мақсаттары', ab1_1:'AI технологияларының әсерін зерттеу', ab1_2:'AI компоненттері бар интерактивті ресурс жасау', ab1_3:'AI-құралдарды салалар бойынша салыстыру', ab1_4:'Орысша білім беру мазмұнын жасау', ab1_5:'Веб-әзірлеу дағдыларын көрсету',
+    ab2_title:'Әдістеме', ab2_1:'Statista, McKinsey есептерін талдау', ab2_2:'AI-құралдарды жүйелеу', ab2_3:'Прототиптеу', ab2_4:'AI API интеграциясы', ab2_5:'Юзабилити-тестілеу',
+    ab3_title:'Технологиялар', ab4_title:'Негізгі қорытындылар',
+    ab4_1:'AI-құралдар барлығына қолжетімді', ab4_2:'AI білім мен жұмыста тиімдірек', ab4_3:'«Адам + AI» бөлек алғаннан артық', ab4_4:'Қазақстан AI-инфрақұрылымын белсенді дамытуда',
+    team_title:'Жоба тобы', team_sub:'Digital Engineering бағдарламасы, Цифрлық технологиялар мектебі, Нархоз',
+    t1_role:'Аналитика, дизайн және мазмұн', t1_1:'Жоба тақырыбын талдау', t1_2:'Сайт құрылымы мен дизайнын жобалау', t1_3:'Аналитикалық мәтін жазу', t1_4:'Презентация жасау', t1_5:'Тексеру және тестілеу',
+    t2_role:'Әзірлеу және мультимедиа', t2_1:'Деректерді жинау және өңдеу', t2_2:'Динамикалық кесте жасау', t2_3:'Суреттер мен анимация генерациясы', t2_4:'Фондық музыка жасау', t2_5:'AI-агент пен чат-ботты әзірлеу', t2_6:'Есеп жасау',
+    t3_role:'Жоба жетекшісі', t3_1:'Мақсаттар мен міндеттерді қою', t3_2:'Ғылыми жетекшілік', t3_3:'Бағалау және рецензиялау', t3_4:'ЦТМ аға оқытушысы',
+    footer_logo:'Күнделікті өмірдегі AI', footer_discipline_h:'Пән',
+    footer_discipline:'«Ақпараттық-коммуникациялық технологиялар» (АКТ)',
+    footer_prog:'Білім беру бағдарламасы: Digital Engineering', footer_authors_h:'Орындаған',
+    footer_advisor:'Жетекші: Батырхан С.Қ., аға оқытушы', footer_project:'Курстық жоба · №8 тақырып · АКТ',
+  },
+  en:{
+    logo:'AI in Life', nav_home:'Home', nav_analytics:'Analytics',
+    nav_savings:'Savings', nav_gallery:'Gallery', nav_about:'About',
+    hero_pill:'Course Project · ICT · Narxoz 2026',
+    hero_h1:'Artificial Intelligence', hero_h1_span:'in everyday life.',
+    hero_sub:'We explore how AI changes daily routines, education, work and leisure. Analytics, gallery and smart assistants — all in one place.',
+    hero_btn1:'Open AI Studio', hero_btn2:'View Analytics',
+    stat1:'of people use AI daily', stat2:'AI market by 2030', stat3:'life areas under AI influence',
+    home_chart_title:'Growth of AI use in everyday life',
+    home_chart_sub:'Share of population regularly using AI tools, % · Statista, McKinsey, 2024',
+    cap_title:'What you will find here', cap_sub:'Five sections about AI in human life — from data to live demos.',
+    cap1_title:'Analytics & Data', cap1_desc:'Structured analysis of AI\'s impact on daily life, education and work.',
+    cap5_title:'Savings Calculator', cap5_desc:'Calculate how many hours per week you save with AI tools.',
+    cap2_title:'Gallery & Media', cap2_desc:'AI illustrations, videos and interactive neural network animation.',
+    cap3_title:'AI Recommendation Agent', cap3_desc:'Describe your task — the agent picks the best AI tool.',
+    cap4_title:'Interactive Chatbot', cap4_desc:'Ask a question about AI in everyday life — get a detailed answer.',
+    cta_title:'AI research starts here.', cta_sub:'Course project by Narxoz University — School of Digital Technologies, ICT.',
+    cta_btn:'Learn about the project',
+    an_title:'AI in everyday life.', an_sub:'How technology transforms key spheres of human life',
+    an_h1:'🏠 Home & Daily Life', an_p1a:'Smart voice assistants — Siri, Google Assistant, Alice — manage smart home devices.', an_p1b:'According to Statista, 42% of households in developed countries use at least one AI device.',
+    an_h2:'📚 Education', an_p2a:'AI tutors like Duolingo Max personalize learning. Retention increases by 40–60%.', an_p2b:'Grammarly and ChatGPT help students improve their writing.',
+    an_h3:'💼 Work', an_p3a:'Microsoft Copilot and Notion AI save professionals up to 2 hours of work per day.', an_p3b:'McKinsey forecasts that AI will transform 60% of jobs by 2030.',
+    an_h4:'🎮 Leisure', an_p4a:'Netflix, Spotify and YouTube algorithms create personalized content feeds.', an_p4b:'AI image generation opens creative opportunities without artistic skills.',
+    an_chart_title:'AI technology adoption dynamics by life sphere',
+    an_chart_sub:'AI penetration index, % of users · 2018–2024 · McKinsey, Statista',
+    table_title:'AI Tools Table', table_sub:'Search, filter and sort by any column',
+    search_ph:'🔍 Search...', f_all_sphere:'All spheres', f_byt:'Home', f_edu:'Education', f_work:'Work', f_leisure:'Leisure', f_health:'Health',
+    f_all_acc:'Availability', f_high:'High', f_mid:'Medium', f_low:'Low',
+    th1:'AI Tool', th2:'Sphere', th3:'Technology Type', th4:'Availability', th5:'Practical Benefit',
+    sav_title:'AI Time Savings.', sav_sub:'Calculate how many hours per week you save using AI tools instead of manual work.',
+    sav_stat1:'hours saved per week', sav_stat2:'savings vs time without AI', sav_stat3:'equivalent working days (8h) per month',
+    sav_calc_title:'Select tasks and set your time', sav_result_title:'Calculation Result',
+    sav_weekly:'WEEKLY', sav_without:'Without AI', sav_with:'With AI', sav_saved:'Saved',
+    sav_per_week:'per week with AI', sav_month:'per month', sav_semester:'per semester', sav_workdays:'working days',
+    sav_chart_title:'Time comparison: without AI vs with AI', sav_chart_sub:'Hours per week for selected tasks',
+    sav_log_title:'Savings Log', sav_log_sub:'Add your own cases and track total savings',
+    sav_log_add:'Add entry', sav_log_clear:'Clear log',
+    sav_log_task:'Task', sav_log_task_ph:'E.g.: writing an essay...',
+    sav_log_sphere:'Sphere', sav_log_hrs_manual:'Hours without AI', sav_log_hrs_ai:'Hours with AI',
+    sav_log_btn:'Add', sav_log_total:'Total saved:',
+    sav_hrs_no_ai:'h without AI', sav_hrs_slider:'h/week',
+    gal_title:'AI Illustration Gallery.', gal_sub:'Visualization of AI concepts — created with Midjourney and DALL·E',
+    media_title:'Media Section', media_sub:'AI-related videos and interactive animation',
+    vid1_title:'AI in Everyday Life — Explained', vid1_desc:'How neural networks underlie voice assistants and recommendations.',
+    vid2_title:'How Yandex Alice Works', vid2_desc:'Speech recognition, neural processing and smart responses.',
+    anim_title:'AI Neural Network — Interactive Animation', anim_desc:'Real-time visualization of neural network: nodes, connections and signal activation.',
+    studio_sub:'Recommendation agent and chatbot for questions about AI',
+    agent_title:'AI Recommendation Agent', agent_sub:'Describe your task — get the best AI tool picks',
+    agent_sphere_label:'Task sphere', agent_choose:'— Select —',
+    sphere_edu:'Education', sphere_work:'Work', sphere_creative:'Creativity', sphere_home:'Home', sphere_health:'Health', sphere_leisure:'Leisure',
+    agent_level_label:'Skill level', level_beg:'Beginner', level_mid:'Intermediate', level_adv:'Advanced',
+    agent_task_label:'Describe your task (optional)', agent_task_ph:'E.g.: I want to improve my English writing...',
+    agent_btn:'Get Recommendation', result_title:'Personal Recommendations',
+    chat_title:'Chatbot', chat_sub:'Questions about the project and AI in life',
+    chat_welcome:'Hello! I\'m the project AI assistant. Ask me anything about artificial intelligence in daily life.',
+    chat_ph:'Type a question about AI...', chat_send_btn:'Send',
+    about_title:'About the project.', about_intro_p:'Course project on ICT discipline, Narxoz University. Topic #8.',
+    about_method_title:'Goals, methodology and conclusions',
+    ab1_title:'Project Goals', ab1_1:'Research AI\'s impact on key life spheres', ab1_2:'Build an interactive multimedia resource with AI components', ab1_3:'Compare AI tools by application sphere', ab1_4:'Create educational content', ab1_5:'Demonstrate web development and AI API skills',
+    ab2_title:'Methodology', ab2_1:'Analysis of Statista, McKinsey, Gartner reports', ab2_2:'Systematization of AI tools', ab2_3:'Prototyping components', ab2_4:'AI API integration', ab2_5:'Usability testing',
+    ab3_title:'Technologies', ab4_title:'Key Findings',
+    ab4_1:'AI tools are accessible to everyone', ab4_2:'Greatest AI impact in education and work', ab4_3:'"Human + AI" outperforms either alone', ab4_4:'Kazakhstan actively develops AI infrastructure',
+    team_title:'Project Team', team_sub:'Digital Engineering program, School of Digital Technologies, Narxoz',
+    t1_role:'Analytics, design & content', t1_1:'Topic analysis', t1_2:'Site structure and design', t1_3:'Writing analytical text', t1_4:'Creating the presentation', t1_5:'Testing and QA',
+    t2_role:'Development & multimedia', t2_1:'Data collection and processing', t2_2:'Dynamic table creation', t2_3:'Image and animation generation', t2_4:'Background music creation', t2_5:'AI agent and chatbot development', t2_6:'Report creation',
+    t3_role:'Project Supervisor', t3_1:'Setting goals and tasks', t3_2:'Scientific supervision', t3_3:'Evaluation and review', t3_4:'Senior Lecturer, School of Digital Technologies',
+    footer_logo:'AI in everyday life', footer_discipline_h:'Discipline',
+    footer_discipline:'"Information and Communication Technologies" (ICT)',
+    footer_prog:'Educational program: Digital Engineering', footer_authors_h:'Authors',
+    footer_advisor:'Supervisor: Batyrkhан S.K., Senior Lecturer', footer_project:'Course project · Topic #8 · ICT',
+  }
+};
+
+let currentLang = 'ru';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === lang));
+  applyLang();
+  renderCharts();
+  renderTable();
+  renderSavingsChart();
+  renderSavingsLog();
+  try { localStorage.setItem('ai_lang', lang); } catch(e){}
+}
+
+function applyLang() {
+  const t = i18n[currentLang];
+  const h1 = document.getElementById('heroH1');
+  if (h1 && t.hero_h1 !== undefined && t.hero_h1_span !== undefined) {
+    h1.innerHTML = t.hero_h1 + '<br><span class="hero-accent" id="heroH1Span">' + t.hero_h1_span + '</span>';
+  }
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) {
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = t[key];
+      else el.innerHTML = t[key];
+    }
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (t[key] !== undefined) el.placeholder = t[key];
+  });
+  // Re-render savings tasks after lang change (labels update)
+  renderSavingsTasks();
+}
+
+// ====================== THEME ======================
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.querySelectorAll('.theme-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['light','dark','gta'][i] === theme);
+  });
+  renderCharts();
+  renderSavingsChart();
+  syncMobOpts();
+  try { localStorage.setItem('ai_theme', theme); } catch(e){}
+}
+
+// ====================== PAGE NAV ======================
+// 6 nav links now: home, analytics, savings, gallery, studio, about
+function showPage(id, linkEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a, .mobile-nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (linkEl) {
+    const allLinks = Array.from(document.querySelectorAll('nav a'));
+    const idx = allLinks.indexOf(linkEl) % 6;
+    document.querySelectorAll('nav a, .mobile-nav a').forEach((a, i) => {
+      if (i % 6 === idx) a.classList.add('active');
+    });
+  }
+  window.scrollTo(0, 0);
+  if (id === 'gallery') initCanvas();
+  if (id === 'analytics') setTimeout(renderCharts, 100);
+  if (id === 'savings') { setTimeout(renderSavingsChart, 100); }
+}
+
+// ====================== FOOTERS ======================
+function injectFooters() {
+  const tpl = document.getElementById('footer-tpl').content;
+  ['home','analytics','savings','gallery','studio','about'].forEach(id => {
+    const el = document.getElementById('footer-' + id);
+    if (el) el.appendChild(tpl.cloneNode(true));
+  });
+}
+injectFooters();
+
+// ====================== MOBILE MENU ======================
+function toggleMobileMenu() {
+  const nav = document.getElementById('mobileNav');
+  const btn = document.getElementById('hamBtn');
+  const open = nav.classList.toggle('open');
+  const spans = btn.querySelectorAll('span');
+  const settingsWrap = document.getElementById('mobSettingsWrap');
+  if (settingsWrap) settingsWrap.classList.toggle('open', open);
+  if (open) {
+    spans[0].style.transform='translateY(7px) rotate(45deg)';
+    spans[1].style.opacity='0';
+    spans[2].style.transform='translateY(-7px) rotate(-45deg)';
+  } else {
+    spans.forEach(s => { s.style.transform=''; s.style.opacity=''; });
+  }
+}
+function closeMobileMenu() {
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamBtn').querySelectorAll('span').forEach(s => { s.style.transform=''; s.style.opacity=''; });
+  const settingsWrap = document.getElementById('mobSettingsWrap');
+  if (settingsWrap) settingsWrap.classList.remove('open');
+}
+function toggleMobSettings() {
+  const panel = document.getElementById('mobSettingsPanel');
+  const btn = document.getElementById('mobSettingsBtn');
+  const open = panel.style.display === 'none';
+  panel.style.display = open ? 'block' : 'none';
+  btn.classList.toggle('open-caret', open);
+}
+function syncMobOpts() {
+  ['ru','kz','en'].forEach(l => {
+    const el = document.getElementById('mobLang' + l.charAt(0).toUpperCase() + l.slice(1));
+    if (el) el.classList.toggle('active', l === currentLang);
+  });
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === currentLang));
+  const theme = document.documentElement.getAttribute('data-theme') || 'light';
+  ['Light','Dark','Gta'].forEach(t => {
+    const el = document.getElementById('mobTheme' + t);
+    if (el) el.classList.toggle('active', t.toLowerCase() === theme);
+  });
+  document.querySelectorAll('.theme-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['light','dark','gta'][i] === theme);
+  });
+}
+
+// ====================== CHARTS ======================
+let homeChartInst = null, analyticsChartInst = null, savingsChartInst = null;
+
+function getChartColors() {
+  const theme = document.documentElement.getAttribute('data-theme') || 'light';
+  if (theme === 'gta') return {
+    grid: 'rgba(255,45,159,0.1)', text: '#c8c4a8',
+    colors: ['#ff2d9f','#00e5ff','#ffd700','#ff6b35','#b388ff']
+  };
+  if (theme === 'dark') return {
+    grid: 'rgba(255,255,255,0.08)', text: '#aeaeb2',
+    colors: ['#2997ff','#30d158','#ffd60a','#ff9f0a','#bf5af2']
+  };
+  return {
+    grid: 'rgba(0,0,0,0.06)', text: '#6e6e73',
+    colors: ['#0071e3','#34c759','#ff9f0a','#ff3b30','#5856d6']
+  };
+}
+
+function renderCharts() {
+  if (typeof Chart === 'undefined') return;
+  Chart.defaults.devicePixelRatio = window.devicePixelRatio || 2;
+  const c = getChartColors();
+  const years = ['2018','2019','2020','2021','2022','2023','2024'];
+
+  const homeCtx = document.getElementById('homeChart');
+  if (homeCtx) {
+    if (homeChartInst) homeChartInst.destroy();
+    homeChartInst = new Chart(homeCtx, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: currentLang === 'ru' ? 'Регулярно используют AI, %' : currentLang === 'kz' ? 'AI қолданады, %' : 'Use AI regularly, %',
+          data: [8, 13, 21, 32, 48, 63, 77],
+          borderColor: c.colors[0], backgroundColor: c.colors[0] + '18',
+          borderWidth: 2.5, pointBackgroundColor: c.colors[0], pointRadius: 5, tension: 0.4, fill: true,
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: c.text, font: { family: 'Inter', size: 11 } } }, tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y}%` } } },
+        scales: {
+          x: { ticks: { color: c.text, font:{size:10}, maxRotation:45 }, grid: { color: c.grid } },
+          y: { ticks: { color: c.text, font:{size:10}, callback: v => v + '%' }, grid: { color: c.grid }, min: 0, max: 100 }
+        }
+      }
+    });
+  }
+
+  const anCtx = document.getElementById('analyticsChart');
+  if (anCtx) {
+    if (analyticsChartInst) analyticsChartInst.destroy();
+    const labels = currentLang === 'kz'
+      ? ['Тұрмыс','Білім','Жұмыс','Демалыс','Денсаулық']
+      : currentLang === 'en'
+      ? ['Home','Education','Work','Leisure','Health']
+      : ['Быт','Образование','Работа','Досуг','Здоровье'];
+    const datasets = [
+      { label: labels[0], data: [5,9,16,27,38,52,61], borderColor: c.colors[0], backgroundColor: c.colors[0]+'18' },
+      { label: labels[1], data: [4,8,19,31,45,58,70], borderColor: c.colors[1], backgroundColor: c.colors[1]+'18' },
+      { label: labels[2], data: [9,15,24,38,54,66,74], borderColor: c.colors[2], backgroundColor: c.colors[2]+'18' },
+      { label: labels[3], data: [12,19,30,44,58,70,82], borderColor: c.colors[3], backgroundColor: c.colors[3]+'18' },
+      { label: labels[4], data: [3,5,10,18,28,40,52], borderColor: c.colors[4], backgroundColor: c.colors[4]+'18' },
+    ].map(d => ({ ...d, borderWidth: 2, pointRadius: 4, tension: 0.4, fill: false }));
+    analyticsChartInst = new Chart(anCtx, {
+      type: 'line', data: { labels: years, datasets },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: c.text, font: { family: 'Inter', size: 10 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y}%` } } },
+        scales: {
+          x: { ticks: { color: c.text, font:{size:10}, maxRotation:45 }, grid: { color: c.grid } },
+          y: { ticks: { color: c.text, font:{size:10}, callback: v => v + '%' }, grid: { color: c.grid }, min: 0, max: 100 }
+        }
+      }
+    });
+  }
+}
+setTimeout(renderCharts, 300);
+
+// ====================== TABLE ======================
+const tableData = [
+  ['ChatGPT','Работа','Языковая модель','Высокая','Написание текстов, ответы на вопросы, анализ данных'],
+  ['Grammarly','Образование','NLP / Коррекция текста','Высокая','Улучшение письменного английского, исправление ошибок'],
+  ['Duolingo Max','Образование','Адаптивное обучение','Высокая','Персонализированное изучение иностранных языков'],
+  ['Midjourney','Досуг','Генерация изображений','Средняя','Создание иллюстраций, арт-объектов, концептов дизайна'],
+  ['DALL·E 3','Досуг','Генерация изображений','Высокая','Реалистичные изображения по текстовому описанию'],
+  ['GitHub Copilot','Работа','Генерация кода','Средняя','Автодополнение кода, написание функций и тестов'],
+  ['Microsoft Copilot','Работа','Языковая модель','Высокая','Автоматизация задач в Word, Excel, Outlook, Teams'],
+  ['Notion AI','Работа','NLP / Продуктивность','Высокая','Создание и структурирование заметок, резюмирование'],
+  ['Google Assistant','Быт','Голосовой ассистент','Высокая','Управление умным домом, напоминания, быстрый поиск'],
+  ['Яндекс Алиса','Быт','Голосовой ассистент','Высокая','Русскоязычный помощник, интеграция с экосистемой Яндекс'],
+  ['Roomba j9+','Быт','Компьютерное зрение','Средняя','Автономная уборка с обходом препятствий'],
+  ['Fitbit Sense','Здоровье','Биометрия / ML','Средняя','Мониторинг здоровья, стресса, качества сна'],
+  ['Ada Health','Здоровье','Экспертная система','Высокая','Оценка симптомов и навигация к нужному специалисту'],
+  ['Calm AI','Здоровье','Адаптивный контент','Высокая','Персонализированные медитации, снижение тревожности'],
+  ['Spotify AI DJ','Досуг','Рекомендательная система','Высокая','Персональные плейлисты с учётом настроения и времени'],
+  ['Netflix AI','Досуг','Коллаборативная фильтрация','Высокая','Точные рекомендации фильмов и сериалов'],
+  ['Canva AI','Досуг','Генерация изображений','Высокая','Создание дизайна без навыков, шаблоны, Brand Kit'],
+  ['Adobe Firefly','Досуг','Генерация изображений','Средняя','Генеративное редактирование фото, дизайн в Adobe CC'],
+  ['Otter.ai','Работа','ASR / NLP','Высокая','Расшифровка встреч, создание резюме совещаний'],
+  ['DeepL','Образование','НМТ — перевод','Высокая','Точный машинный перевод на 30+ языков'],
+];
+let sortCol=-1,sortDir=1;
+function renderTable(){
+  const search=(document.getElementById('tableSearch')?.value||'').toLowerCase();
+  const sphere=document.getElementById('filterSphere')?.value||'';
+  const access=document.getElementById('filterAccess')?.value||'';
+  let rows=tableData.filter(r=>
+    (!search||r.some(c=>c.toLowerCase().includes(search)))&&
+    (!sphere||r[1]===sphere)&&(!access||r[3]===access)
+  );
+  if(sortCol>=0) rows.sort((a,b)=>a[sortCol].localeCompare(b[sortCol],'ru')*sortDir);
+  const tbody=document.getElementById('tableBody');
+  if(!tbody)return;
+  if(!rows.length){tbody.innerHTML=`<tr><td colspan="5" class="table-empty">Ничего не найдено.</td></tr>`;return;}
+  tbody.innerHTML=rows.map(r=>`<tr>
+    <td><strong style="color:var(--text)">${r[0]}</strong></td>
+    <td>${r[1]}</td><td>${r[2]}</td>
+    <td><span class="badge badge-${r[3]==='Высокая'?'high':r[3]==='Средняя'?'mid':'low'}">${r[3]}</span></td>
+    <td>${r[4]}</td>
+  </tr>`).join('');
+}
+function filterTable(){sortCol=-1;document.querySelectorAll('th').forEach(t=>t.className='');renderTable();}
+function sortTable(col){
+  if(sortCol===col)sortDir*=-1;else{sortCol=col;sortDir=1;}
+  document.querySelectorAll('th').forEach((t,i)=>t.className=i===col?(sortDir===1?'sorted-asc':'sorted-desc'):'');
+  renderTable();
+}
+renderTable();
+
+// ============================================================
+// ====================== SAVINGS PAGE ========================
+// ============================================================
+
+// Task definitions: [id, nameRU, nameKZ, nameEN, categoryRU, categoryKZ, categoryEN, defaultHrsNoAI, aiRatio, toolName]
+// aiRatio = fraction of time still needed with AI (0.3 = 70% saved)
+const TASKS = [
+  // Образование
+  ['notes',   'Написание конспектов',       'Конспект жазу',           'Taking notes',           'Образование','Білім','Education', 3, 0.35, 'Notion AI, ChatGPT'],
+  ['essay',   'Написание эссе/рефератов',   'Эссе/реферат жазу',       'Writing essays',          'Образование','Білім','Education', 4, 0.40, 'ChatGPT, Claude'],
+  ['translate','Перевод и редактура текстов','Аудару және редакциялау', 'Translation & editing',   'Образование','Білім','Education', 2, 0.25, 'DeepL, Grammarly'],
+  // Работа
+  ['code',    'Написание кода',             'Код жазу',                'Writing code',            'Работа','Жұмыс','Work', 5, 0.45, 'GitHub Copilot'],
+  ['email',   'Составление писем/отчётов',  'Хат/есептер жазу',        'Writing emails/reports',  'Работа','Жұмыс','Work', 3, 0.30, 'Microsoft Copilot'],
+  ['pres',    'Создание презентаций',       'Презентация жасау',       'Creating presentations',   'Работа','Жұмыс','Work', 2.5, 0.35, 'Canva AI, Copilot'],
+  ['search',  'Поиск и анализ информации',  'Ақпарат іздеу',           'Research & analysis',     'Работа','Жұмыс','Work', 4, 0.40, 'ChatGPT, Perplexity'],
+  ['plan',    'Планирование задач',         'Тапсырмаларды жоспарлау', 'Task planning',           'Работа','Жұмыс','Work', 1.5, 0.30, 'Notion AI, ChatGPT'],
+  // Быт
+  ['recipes', 'Поиск рецептов и планинг',  'Рецепт іздеу',            'Recipe & meal planning',   'Быт','Тұрмыс','Home', 1, 0.20, 'ChatGPT, Alexa'],
+  ['home_org','Организация быта',           'Тұрмысты ұйымдастыру',    'Home organisation',       'Быт','Тұрмыс','Home', 1.5, 0.25, 'Google Assistant'],
+  // Творчество
+  ['image',   'Создание изображений',       'Сурет жасау',             'Creating images',          'Творчество','Шығармашылық','Creativity', 3, 0.30, 'Midjourney, DALL·E'],
+  ['music',   'Создание музыки',            'Музыка жасау',            'Creating music',           'Творчество','Шығармашылық','Creativity', 2, 0.25, 'Suno, Udio'],
+];
+
+// State: checked tasks + their hrs_no_ai slider values
+const savState = {};
+
+function getCatLabel(task) {
+  const idx = {'ru':4,'kz':5,'en':6}[currentLang] || 4;
+  return task[idx];
+}
+function getTaskName(task) {
+  const idx = {'ru':1,'kz':2,'en':3}[currentLang] || 1;
+  return task[idx];
+}
+
+function renderSavingsTasks() {
+  const wrap = document.getElementById('savTasksWrap');
+  if (!wrap) return;
+
+  // Group by category
+  const cats = {};
+  const catOrder = [];
+  TASKS.forEach(t => {
+    const cat = getCatLabel(t);
+    if (!cats[cat]) { cats[cat] = []; catOrder.push(cat); }
+    cats[cat].push(t);
+  });
+
+  wrap.innerHTML = catOrder.map(cat => {
+    const tasks = cats[cat];
+    return `<div class="sav-category">
+      <span class="sav-category-label">${cat}</span>
+      ${tasks.map(t => {
+        const checked = savState[t[0]]?.checked || false;
+        const hrs = savState[t[0]]?.hrs || t[7];
+        return `<div class="sav-task-card" onclick="toggleTask('${t[0]}', event)">
+          <div class="sav-task-top">
+            <input type="checkbox" id="cb_${t[0]}" ${checked?'checked':''} onclick="toggleTask('${t[0]}', event)">
+            <div class="sav-task-info">
+              <div class="sav-task-name">${getTaskName(t)}</div>
+              <div class="sav-task-tool">${t[9]}</div>
+            </div>
+          </div>
+          <div class="sav-task-sliders">
+            <div class="sav-slider-row">
+              <label>${i18n[currentLang].sav_hrs_slider || 'ч/неделю'} (без AI):</label>
+              <input type="range" min="0.5" max="20" step="0.5" value="${hrs}"
+                oninput="updateSlider('${t[0]}', this.value)" onclick="event.stopPropagation()">
+              <span class="sav-slider-val" id="sv_${t[0]}">${hrs}ч</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+}
+
+function toggleTask(id, e) {
+  if (e && e.target && (e.target.tagName === 'INPUT' && e.target.type === 'range')) return;
+  const task = TASKS.find(t => t[0] === id);
+  if (!savState[id]) savState[id] = { checked: false, hrs: task[7] };
+  if (e && e.target && e.target.tagName === 'INPUT' && e.target.type === 'checkbox') {
+    savState[id].checked = e.target.checked;
+  } else {
+    savState[id].checked = !savState[id].checked;
+    const cb = document.getElementById('cb_' + id);
+    if (cb) cb.checked = savState[id].checked;
+  }
+  updateSavingsCalc();
+}
+
+function updateSlider(id, val) {
+  const task = TASKS.find(t => t[0] === id);
+  if (!savState[id]) savState[id] = { checked: true, hrs: task[7] };
+  savState[id].hrs = parseFloat(val);
+  const lbl = document.getElementById('sv_' + id);
+  if (lbl) lbl.textContent = val + 'ч';
+  updateSavingsCalc();
+}
+
+function updateSavingsCalc() {
+  let totalNoAI = 0, totalWithAI = 0;
+  const catData = {}; // for chart
+
+  TASKS.forEach(t => {
+    const st = savState[t[0]];
+    if (!st || !st.checked) return;
+    const hrs = st.hrs;
+    const withAI = +(hrs * t[8]).toFixed(2);
+    totalNoAI += hrs;
+    totalWithAI += withAI;
+    const cat = getCatLabel(t);
+    if (!catData[cat]) catData[cat] = { noAI: 0, withAI: 0 };
+    catData[cat].noAI += hrs;
+    catData[cat].withAI += withAI;
+  });
+
+  const saved = Math.max(0, totalNoAI - totalWithAI);
+  const pct = totalNoAI > 0 ? Math.round((saved / totalNoAI) * 100) : 0;
+  const days = +(saved * 4 / 8).toFixed(1); // month ×4, 8h/day
+
+  // Stats row
+  const el = id => document.getElementById(id);
+  if (el('savStatTotal')) el('savStatTotal').textContent = saved.toFixed(1);
+  if (el('savStatPct')) el('savStatPct').textContent = pct + '%';
+  if (el('savStatDays')) el('savStatDays').textContent = days;
+
+  // Result panel
+  if (el('resWeekNoAI')) el('resWeekNoAI').textContent = totalNoAI.toFixed(1) + ' ч';
+  if (el('resWeekAI')) el('resWeekAI').textContent = totalWithAI.toFixed(1) + ' ч';
+  if (el('resWeekSaved')) el('resWeekSaved').textContent = saved.toFixed(1) + ' ч';
+  if (el('resBigNum')) el('resBigNum').textContent = saved.toFixed(1) + ' ч';
+  if (el('resMonthSaved')) el('resMonthSaved').textContent = (saved * 4).toFixed(1) + ' ч';
+  if (el('resSemSaved')) el('resSemSaved').textContent = (saved * 16).toFixed(0) + ' ч';
+  if (el('resDaysSaved')) el('resDaysSaved').textContent = days + ' д';
+
+  // Chart
+  updateSavingsChart(catData);
+}
+
+function renderSavingsChart() {
+  updateSavingsChart({});
+}
+
+function updateSavingsChart(catData) {
+  const ctx = document.getElementById('savingsChart');
+  if (!ctx || typeof Chart === 'undefined') return;
+  Chart.defaults.devicePixelRatio = window.devicePixelRatio || 2;
+  const c = getChartColors();
+
+  const cats = Object.keys(catData);
+  const noAIData = cats.map(k => +catData[k].noAI.toFixed(2));
+  const withAIData = cats.map(k => +catData[k].withAI.toFixed(2));
+
+  const noAILabel = currentLang === 'kz' ? 'AI-сыз' : currentLang === 'en' ? 'Without AI' : 'Без AI';
+  const withAILabel = currentLang === 'kz' ? 'AI-мен' : currentLang === 'en' ? 'With AI' : 'С AI';
+
+  if (savingsChartInst) savingsChartInst.destroy();
+
+  if (!cats.length) {
+    // empty placeholder
+    savingsChartInst = new Chart(ctx, {
+      type: 'bar',
+      data: { labels: ['—'], datasets: [{ label: noAILabel, data: [0], backgroundColor: c.colors[0]+'88' }, { label: withAILabel, data: [0], backgroundColor: c.colors[1]+'88' }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: c.text, font: { family: 'Inter', size: 11 } } } }, scales: { x: { ticks: { color: c.text }, grid: { color: c.grid } }, y: { ticks: { color: c.text, callback: v => v + 'ч' }, grid: { color: c.grid }, beginAtZero: true } } }
+    });
+    return;
+  }
+
+  savingsChartInst = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: cats,
+      datasets: [
+        { label: noAILabel, data: noAIData, backgroundColor: c.colors[0] + 'bb', borderRadius: 6 },
+        { label: withAILabel, data: withAIData, backgroundColor: c.colors[1] + 'bb', borderRadius: 6 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: c.text, font: { family: 'Inter', size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y} ч` } } },
+      scales: {
+        x: { ticks: { color: c.text, font:{size:10} }, grid: { color: c.grid } },
+        y: { ticks: { color: c.text, font:{size:10}, callback: v => v + 'ч' }, grid: { color: c.grid }, beginAtZero: true }
+      }
+    }
+  });
+}
+
+// ====================== SAVINGS LOG ======================
+let savingsLog = [];
+
+function loadLog() {
+  try {
+    const raw = localStorage.getItem('ai_savings_log');
+    if (raw) savingsLog = JSON.parse(raw);
+  } catch(e) { savingsLog = []; }
+}
+function saveLog() {
+  try { localStorage.setItem('ai_savings_log', JSON.stringify(savingsLog)); } catch(e) {}
+}
+
+function addLogEntry() {
+  const task = document.getElementById('logTask')?.value.trim();
+  const sphere = document.getElementById('logSphere')?.value || 'Образование';
+  const hrsManual = parseFloat(document.getElementById('logHrsManual')?.value) || 2;
+  const hrsAI = parseFloat(document.getElementById('logHrsAI')?.value) || 0.5;
+  if (!task) {
+    document.getElementById('logTask')?.focus();
+    return;
+  }
+  const saved = Math.max(0, hrsManual - hrsAI);
+  savingsLog.unshift({ id: Date.now(), task, sphere, hrsManual, hrsAI, saved, date: new Date().toLocaleDateString(currentLang === 'en' ? 'en-GB' : 'ru-RU') });
+  saveLog();
+  renderSavingsLog();
+  if (document.getElementById('logTask')) document.getElementById('logTask').value = '';
+}
+
+function deleteLogEntry(id) {
+  savingsLog = savingsLog.filter(e => e.id !== id);
+  saveLog();
+  renderSavingsLog();
+}
+
+function clearLog() {
+  if (!confirm(currentLang === 'en' ? 'Clear all log entries?' : currentLang === 'kz' ? 'Барлық жазбаларды тазаламақ па?' : 'Очистить весь журнал?')) return;
+  savingsLog = [];
+  saveLog();
+  renderSavingsLog();
+}
+
+function renderSavingsLog() {
+  const list = document.getElementById('savLogList');
+  const total = document.getElementById('savLogTotal');
+  if (!list) return;
+  if (!savingsLog.length) {
+    list.innerHTML = `<div class="sav-log-empty">${currentLang === 'en' ? 'No entries yet. Add your first savings case above.' : currentLang === 'kz' ? 'Жазба жоқ. Жоғарыдан бірінші кейсті қосыңыз.' : 'Записей нет. Добавьте первый кейс выше.'}</div>`;
+    if (total) total.textContent = '0 ч';
+    return;
+  }
+  const totalSaved = savingsLog.reduce((s, e) => s + e.saved, 0);
+  list.innerHTML = savingsLog.map(e => `
+    <div class="sav-log-entry">
+      <div class="sav-log-entry-info">
+        <div class="sav-log-entry-name">${e.task}</div>
+        <div class="sav-log-entry-meta">${e.sphere} · ${e.date} · ${e.hrsManual}ч → ${e.hrsAI}ч с AI</div>
+      </div>
+      <span class="sav-log-entry-saved">−${e.saved.toFixed(1)}ч</span>
+      <button class="sav-log-delete" onclick="deleteLogEntry(${e.id})" title="${currentLang === 'en' ? 'Delete' : 'Удалить'}">✕</button>
+    </div>
+  `).join('');
+  if (total) total.textContent = totalSaved.toFixed(1) + ' ч';
+}
+
+// Init savings
+loadLog();
+renderSavingsTasks();
+renderSavingsLog();
+
+// ====================== GALLERY ======================
+const svgs = {
+smarthome:`<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1a1a2e"/><stop offset="100%" stop-color="#16213e"/></linearGradient></defs><rect width="480" height="300" fill="url(#sg1)"/><polygon points="240,40 100,130 100,270 380,270 380,130" fill="#0f3460" opacity="0.9"/><polygon points="240,40 100,130 380,130" fill="none" stroke="#e94560" stroke-width="2"/><rect x="140" y="150" width="60" height="50" rx="6" fill="#0f3460" stroke="#4fc3f7" stroke-width="1.5"/><line x1="170" y1="150" x2="170" y2="200" stroke="#4fc3f7" stroke-width="1"/><line x1="140" y1="175" x2="200" y2="175" stroke="#4fc3f7" stroke-width="1"/><rect x="280" y="150" width="60" height="50" rx="6" fill="#0f3460" stroke="#4fc3f7" stroke-width="1.5"/><line x1="310" y1="150" x2="310" y2="200" stroke="#4fc3f7" stroke-width="1"/><line x1="280" y1="175" x2="340" y2="175" stroke="#4fc3f7" stroke-width="1"/><rect x="210" y="210" width="60" height="60" rx="4" fill="#0f3460" stroke="#e94560" stroke-width="1.5"/><circle cx="240" cy="130" r="30" fill="none" stroke="#4fc3f7" stroke-width="1" opacity="0.4"/><circle cx="240" cy="130" r="10" fill="#4fc3f7" opacity="0.8"/><text x="240" y="290" text-anchor="middle" fill="#4fc3f7" font-size="10" font-family="Inter,sans-serif" opacity="0.7">AI Smart Home · Midjourney v6</text></svg>`,
+neural:`<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="300" fill="#0d0d0d"/><g opacity="0.3" stroke="#7c4dff" stroke-width="1"><line x1="60" y1="80" x2="180" y2="60"/><line x1="60" y1="80" x2="180" y2="120"/><line x1="60" y1="150" x2="180" y2="120"/><line x1="60" y1="220" x2="180" y2="180"/><line x1="180" y1="60" x2="300" y2="90"/><line x1="180" y1="120" x2="300" y2="150"/><line x1="180" y1="180" x2="300" y2="210"/><line x1="300" y1="90" x2="420" y2="120"/><line x1="300" y1="150" x2="420" y2="180"/></g><g stroke="#00e5ff" stroke-width="1.5" opacity="0.7"><line x1="60" y1="150" x2="180" y2="120"/><line x1="180" y1="120" x2="300" y2="150"/><line x1="300" y1="150" x2="420" y2="120"/></g><g fill="#7c4dff"><circle cx="60" cy="80" r="8"/><circle cx="60" cy="150" r="8"/><circle cx="60" cy="220" r="8"/></g><circle cx="180" cy="120" r="12" fill="#00e5ff"/><circle cx="300" cy="150" r="12" fill="#00e5ff"/><circle cx="420" cy="120" r="12" fill="#00e5ff"/><text x="240" y="286" text-anchor="middle" fill="#7c4dff" font-size="10" font-family="Inter,sans-serif" opacity="0.7">Neural Network · DALL·E 3</text></svg>`,
+education:`<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="300" fill="#e8f4fd"/><rect x="80" y="200" width="320" height="12" rx="4" fill="#b0bec5"/><rect x="160" y="130" width="160" height="100" rx="8" fill="#37474f"/><rect x="168" y="138" width="144" height="84" rx="4" fill="#1565c0"/><rect x="178" y="148" width="80" height="6" rx="2" fill="#90caf9"/><circle cx="276" cy="168" r="22" fill="#0d47a1"/><circle cx="276" cy="162" r="10" fill="#42a5f5"/><rect x="306" y="130" width="100" height="52" rx="10" fill="white" stroke="#42a5f5" stroke-width="1.5"/><rect x="316" y="142" width="70" height="5" rx="2" fill="#90caf9"/><text x="240" y="286" text-anchor="middle" fill="#1565c0" font-size="10" font-family="Inter,sans-serif" opacity="0.7">AI-репетитор · Khanmigo</text></svg>`,
+health:`<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="300" fill="#fce4ec"/><polyline points="40,160 90,160 120,100 150,220 180,80 210,180 240,160 480,160" fill="none" stroke="#e91e63" stroke-width="2.5" stroke-linecap="round"/><rect x="300" y="80" width="120" height="140" rx="20" fill="#37474f"/><rect x="310" y="92" width="100" height="116" rx="14" fill="#1a237e"/><text x="360" y="128" text-anchor="middle" fill="#ef5350" font-size="28">♥</text><text x="360" y="148" text-anchor="middle" fill="white" font-size="22" font-weight="bold" font-family="Inter,sans-serif">72</text><text x="360" y="164" text-anchor="middle" fill="#90caf9" font-size="9" font-family="Inter,sans-serif">уд/мин</text><text x="240" y="286" text-anchor="middle" fill="#c2185b" font-size="10" font-family="Inter,sans-serif" opacity="0.8">AI-здоровье · Fitbit + Apple Watch</text></svg>`,
+art:`<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="ag1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1a0533"/><stop offset="100%" stop-color="#0a0a1a"/></radialGradient></defs><rect width="480" height="300" fill="url(#ag1)"/><circle cx="150" cy="150" r="80" fill="#ff6b9d" opacity="0.2"/><circle cx="330" cy="130" r="70" fill="#7c4dff" opacity="0.15"/><circle cx="240" cy="150" r="40" fill="none" stroke="#ff6b9d" stroke-width="2"/><circle cx="240" cy="150" r="12" fill="#ff6b9d" opacity="0.9"/><text x="240" y="286" text-anchor="middle" fill="#ff6b9d" font-size="10" font-family="Inter,sans-serif" opacity="0.8">Генеративное искусство · Stable Diffusion XL</text></svg>`,
+car:`<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="300" fill="#0a0a0a"/><rect x="0" y="210" width="480" height="90" fill="#111"/><rect x="120" y="175" width="240" height="50" rx="8" fill="#1a237e"/><rect x="150" y="145" width="180" height="40" rx="10" fill="#283593"/><rect x="162" y="150" width="60" height="30" rx="4" fill="#4fc3f7" opacity="0.7"/><circle cx="175" cy="225" r="20" fill="#212121"/><circle cx="175" cy="225" r="12" fill="#424242"/><circle cx="305" cy="225" r="20" fill="#212121"/><circle cx="305" cy="225" r="12" fill="#424242"/><circle cx="240" cy="165" r="6" fill="#ef5350"/><line x1="240" y1="159" x2="130" y2="210" stroke="#ef5350" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="240" y1="159" x2="350" y2="210" stroke="#ef5350" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><text x="240" y="287" text-anchor="middle" fill="#4fc3f7" font-size="10" font-family="Inter,sans-serif" opacity="0.7">Autonomous Drive · Tesla AutoPilot AI</text></svg>`,
+ecology:`<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ecg1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1a237e"/><stop offset="60%" stop-color="#2e7d32"/><stop offset="100%" stop-color="#1b5e20"/></linearGradient></defs><rect width="480" height="300" fill="url(#ecg1)"/><ellipse cx="180" cy="180" rx="80" ry="60" fill="#2e7d32" opacity="0.9"/><ellipse cx="320" cy="200" rx="60" ry="45" fill="#1b5e20" opacity="0.8"/><rect x="230" y="140" width="80" height="60" rx="4" fill="#b71c1c" opacity="0.6"/><rect x="230" y="140" width="80" height="60" rx="4" fill="none" stroke="#f44336" stroke-width="2"/><text x="270" y="168" text-anchor="middle" fill="#fff" font-size="11" font-family="Inter,sans-serif">⚠ Вырубка</text><text x="240" y="287" text-anchor="middle" fill="#76ff03" font-size="10" font-family="Inter,sans-serif" opacity="0.8">Мониторинг экологии · Google Earth Engine AI</text></svg>`,
+music:`<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="300" fill="#120024"/><g><rect x="20" y="130" width="8" height="40" rx="4" fill="#e040fb" opacity="0.6"/><rect x="34" y="110" width="8" height="80" rx="4" fill="#ea80fc"/><rect x="48" y="90" width="8" height="120" rx="4" fill="#ea80fc"/><rect x="62" y="115" width="8" height="70" rx="4" fill="#e040fb" opacity="0.9"/><rect x="76" y="100" width="8" height="100" rx="4" fill="#ea80fc"/><rect x="90" y="85" width="8" height="130" rx="4" fill="#ea80fc"/><rect x="104" y="105" width="8" height="90" rx="4" fill="#e040fb" opacity="0.9"/><rect x="118" y="130" width="8" height="40" rx="4" fill="#e040fb"/><rect x="132" y="95" width="8" height="110" rx="4" fill="#ea80fc"/><rect x="146" y="130" width="8" height="40" rx="4" fill="#e040fb" opacity="0.5"/></g><circle cx="310" cy="150" r="90" fill="none" stroke="#e040fb" stroke-width="1" opacity="0.2"/><circle cx="310" cy="150" r="40" fill="none" stroke="#ea80fc" stroke-width="2" opacity="0.6"/><circle cx="310" cy="150" r="20" fill="#e040fb" opacity="0.8"/><text x="240" y="287" text-anchor="middle" fill="#e040fb" font-size="10" font-family="Inter,sans-serif" opacity="0.8">AI-музыка · Suno · Spotify AI DJ</text></svg>`,
+workspace:`<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="300" fill="#f0f4ff"/><rect x="40" y="210" width="400" height="12" rx="4" fill="#cfd8dc"/><rect x="150" y="80" width="180" height="130" rx="8" fill="#263238"/><rect x="158" y="88" width="164" height="114" rx="4" fill="#1565c0"/><rect x="166" y="96" width="80" height="6" rx="2" fill="#90caf9"/><rect x="166" y="120" width="12" height="40" rx="2" fill="#42a5f5"/><rect x="182" y="130" width="12" height="30" rx="2" fill="#42a5f5" opacity="0.8"/><rect x="198" y="115" width="12" height="45" rx="2" fill="#42a5f5"/><rect x="260" y="96" width="54" height="80" rx="4" fill="#0d47a1"/><circle cx="287" cy="116" r="12" fill="#42a5f5"/><text x="287" y="119" text-anchor="middle" fill="white" font-size="11">AI</text><text x="240" y="287" text-anchor="middle" fill="#1565c0" font-size="10" font-family="Inter,sans-serif" opacity="0.7">AI-рабочее место · Microsoft Copilot 365</text></svg>`,
+};
+
+const galleryItems=[
+  {svg:'smarthome',title:'Умный дом будущего',cat:'Быт',desc:'AI-концепция интегрированного умного дома. Создано в Midjourney v6.'},
+  {svg:'neural',title:'Нейронная сеть',cat:'Технологии',desc:'Визуализация многослойной нейронной сети. DALL·E 3.'},
+  {svg:'education',title:'AI-репетитор в образовании',cat:'Образование',desc:'Адаптивная обучающая система: персональный тьютор.'},
+  {svg:'health',title:'AI-мониторинг здоровья',cat:'Здоровье',desc:'Умные часы и AI-приложения непрерывно отслеживают ЧСС и SpO2.'},
+  {svg:'art',title:'Генеративное искусство',cat:'Творчество',desc:'Серия работ, созданных нейросетью Stable Diffusion XL.'},
+  {svg:'car',title:'Беспилотный автомобиль',cat:'Технологии',desc:'Система компьютерного зрения беспилотного автомобиля.'},
+  {svg:'ecology',title:'AI-мониторинг экологии',cat:'Экология',desc:'Нейросеть анализирует спутниковые снимки для мониторинга лесов.'},
+  {svg:'music',title:'AI-генерация музыки',cat:'Творчество',desc:'Платформы Suno и Udio создают оригинальную музыку по тексту.'},
+  {svg:'workspace',title:'AI-рабочее место',cat:'Работа',desc:'Концепт рабочего пространства будущего с Microsoft Copilot 365.'},
+];
+const galCats=['Все',...new Set(galleryItems.map(i=>i.cat))];
+let activeGalCat='Все';
+function renderGallery(){
+  const f=document.getElementById('galleryFilters');
+  const g=document.getElementById('galleryGrid');
+  if(!f||!g)return;
+  f.innerHTML=galCats.map(c=>`<button class="filter-btn${c===activeGalCat?' active':''}" onclick="setGalCat('${c}')">${c}</button>`).join('');
+  const items=activeGalCat==='Все'?galleryItems:galleryItems.filter(i=>i.cat===activeGalCat);
+  g.innerHTML=items.map(item=>{
+    const idx=galleryItems.indexOf(item);
+    return `<div class="gallery-card" onclick="openModal(${idx})">
+      <div class="gallery-img">${svgs[item.svg]||''}</div>
+      <div class="gallery-badge">${item.cat}</div>
+      <div class="gallery-info"><div class="gallery-title">${item.title}</div><div class="gallery-cat">AI-сгенерировано · нажмите для деталей</div></div>
+    </div>`;
+  }).join('');
+}
+function setGalCat(c){activeGalCat=c;renderGallery();}
+function openModal(i){
+  const item=galleryItems[i];
+  document.getElementById('modalImg').innerHTML=svgs[item.svg]||'';
+  document.getElementById('modalTitle').textContent=item.title;
+  document.getElementById('modalDesc').textContent=item.desc;
+  document.getElementById('galleryModal').classList.add('open');
+}
+function closeModal(e){
+  if(!e||e.target===document.getElementById('galleryModal')||e.currentTarget?.classList.contains('modal-close'))
+    document.getElementById('galleryModal').classList.remove('open');
+}
+renderGallery();
+
+// ====================== CANVAS ANIMATION ======================
+function initCanvas(){
+  const canvas=document.getElementById('aiCanvas');
+  if(!canvas||canvas._init)return;
+  canvas._init=true;
+  const ctx=canvas.getContext('2d');
+  function resize(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;}
+  resize();
+  const nodes=[];
+  for(let l=0;l<4;l++){const count=[4,6,6,3][l];for(let n=0;n<count;n++)nodes.push({x:(l+1)/5*canvas.width,y:(n+1)/(count+1)*canvas.height,layer:l,active:0,pulse:Math.random()});}
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    frame++;
+    if(frame%18===0)nodes.filter(n=>n.layer===0).forEach(n=>{if(Math.random()>0.5)n.active=1;});
+    nodes.forEach(n=>{if(n.active>0)n.active=Math.max(0,n.active-0.025);n.pulse=(n.pulse+0.012)%1;});
+    nodes.filter(n=>n.layer>0).forEach(n=>{const prev=nodes.filter(p=>p.layer===n.layer-1&&p.active>0.5);if(prev.length>0)n.active=Math.max(n.active,0.75);});
+    for(let l=0;l<3;l++){
+      const from=nodes.filter(n=>n.layer===l);const to=nodes.filter(n=>n.layer===l+1);
+      from.forEach(f=>to.forEach(t=>{
+        ctx.strokeStyle=`rgba(160,160,170,${0.1+(f.active>0.3?f.active*0.25:0)})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(t.x,t.y);ctx.stroke();
+        if(f.active>0.5){const prog=1-f.active;const px=f.x+(t.x-f.x)*prog,py=f.y+(t.y-f.y)*prog;ctx.fillStyle=`rgba(0,113,227,${f.active})`;ctx.beginPath();ctx.arc(px,py,3,0,Math.PI*2);ctx.fill();}
+      }));
+    }
+    nodes.forEach(n=>{
+      const r=8+Math.sin(n.pulse*Math.PI*2)*1.5;ctx.beginPath();ctx.arc(n.x,n.y,r,0,Math.PI*2);
+      const gr=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r);const a=0.3+n.active*0.6;
+      gr.addColorStop(0,`rgba(0,113,227,${a})`);gr.addColorStop(1,`rgba(0,113,227,0)`);
+      ctx.fillStyle=gr;ctx.fill();
+      ctx.strokeStyle=`rgba(255,255,255,${0.2+n.active*0.4})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(n.x,n.y,6,0,Math.PI*2);ctx.stroke();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ====================== AI AGENT ======================
+const agentDB={
+  'Образование':[{name:'Duolingo Max',desc:'Лучший выбор для изучения языков. AI-компаньон с объяснением ошибок и адаптивными упражнениями.'},{name:'Khan Academy Khanmigo',desc:'AI-репетитор для точных наук. Задаёт вопросы вместо готовых ответов — развивает мышление.'},{name:'ChatGPT / Claude',desc:'Универсальные ассистенты для объяснения сложных тем и самообучения.'}],
+  'Работа':[{name:'Microsoft Copilot 365',desc:'Автоматизирует рутину в Word, Excel, Outlook и Teams. Экономит до 2 часов в день.'},{name:'Notion AI',desc:'Структурирует заметки, создаёт шаблоны и извлекает ключевые тезисы.'},{name:'GitHub Copilot',desc:'Дополняет код, предлагает решения и объясняет чужой код на естественном языке.'}],
+  'Творчество':[{name:'Midjourney v6',desc:'Лучший инструмент для создания художественных иллюстраций.'},{name:'Adobe Firefly',desc:'Встроен в Photoshop и Illustrator. Обучен на легальных изображениях.'},{name:'Canva AI',desc:'Шаблоны + AI-генерация = профессиональный дизайн за минуты без навыков.'}],
+  'Быт':[{name:'Google Assistant / Алиса',desc:'Голосовые помощники для управления умным домом и напоминаний.'},{name:'Samsung SmartThings AI',desc:'Экосистема умного дома: автоматизация сценариев, безопасность.'},{name:'iRobot Roomba j9+',desc:'Роботы-пылесосы с AI-картографированием — экономят 2–3 часа в неделю.'}],
+  'Здоровье':[{name:'Fitbit / Apple Watch AI',desc:'Непрерывный мониторинг ЧСС, SpO2, сна и стресса.'},{name:'Ada Health',desc:'AI-симптомчекер для правильной интерпретации симптомов.'},{name:'Calm / Headspace AI',desc:'Персонализированные программы медитации и снижения тревожности.'}],
+  'Досуг':[{name:'Spotify AI DJ',desc:'Персональный диджей под настроение и время суток.'},{name:'Netflix / YouTube AI',desc:'Алгоритмы рекомендаций, которые учатся на вашем поведении.'},{name:'Suno / Udio',desc:'Генерация оригинальной музыки по текстовому запросу.'}],
+};
+function runAgent(){
+  const sphere=document.getElementById('agentSphere').value;
+  const level=document.getElementById('agentLevel').value;
+  const task=document.getElementById('agentTask').value.trim();
+  const result=document.getElementById('agentResult');
+  const body=document.getElementById('agentResultBody');
+  if(!sphere){alert('Пожалуйста, выберите сферу задачи.');return;}
+  result.classList.remove('show');
+  body.innerHTML='<div class="loading-dots"><span></span><span></span><span></span></div>';
+  result.classList.add('show');
+  setTimeout(()=>{
+    const tools=agentDB[sphere]||[];
+    const intro=task?`На основе задачи «${task}» (уровень: ${level}) рекомендую для сферы «${sphere}»:`:`Для сферы «${sphere}» с уровнем «${level}»:`;
+    body.innerHTML=`<p style="margin-bottom:1rem;color:var(--text)">${intro}</p>`+tools.map((t,i)=>`<div class="result-tool"><h4>${['🥇','🥈','🥉'][i]} ${t.name}</h4><p>${t.desc}</p></div>`).join('');
+  },800);
+}
+
+// ====================== CHATBOT ======================
+const chatKW={
+  'приветствие':['привет','здравствуй','хай','сәлем','hello','hi'],
+  'что такое ai':['что такое','ии','ai','интеллект','определение','what is'],
+  'применение':['применение','использование','сферы','где','application'],
+  'образование':['образование','учёба','студент','school','education','білім'],
+  'работа':['работа','профессия','work','job','жұмыс'],
+  'быт':['быт','дом','home','умный дом','тұрмыс'],
+  'здоровье':['здоровье','медицина','health','денсаулық'],
+  'ChatGPT':['chatgpt','гпт','gpt'],
+  'проект':['проект','нархоз','команда','project'],
+  'досуг':['досуг','музыка','фильм','leisure','демалыс'],
+  'экономия':['экономия','сэкономить','время','экономит','savings','сколько','hours','уақыт'],
+};
+const chatAns={
+  'приветствие':'Привет! Задайте вопрос об AI — постараюсь дать развёрнутый ответ.',
+  'что такое ai':'Искусственный интеллект (AI) — область компьютерных наук, создающая системы, способные учиться и принимать решения. Современный AI основан на машинном обучении и нейронных сетях.',
+  'применение':'AI применяется в умных домах, медицине, образовании, творчестве и бизнесе. По данным McKinsey, к 2030 году AI трансформирует 60% профессий.',
+  'образование':'AI-инструменты вроде Duolingo Max и Khanmigo создают персональные учебные траектории. Исследования показывают рост усвоения материала на 40–60%.',
+  'работа':'Microsoft Copilot и Notion AI экономят специалистам до 2 часов рабочего времени ежедневно, беря на себя рутинные задачи.',
+  'быт':'Голосовые ассистенты (Алиса, Google Assistant) и роботы-пылесосы делают дом комфортнее. 42% домохозяйств уже используют AI-устройства.',
+  'здоровье':'AI-приложения вроде Ada Health помогают мониторить здоровье и предупреждают о рисках заблаговременно.',
+  'ChatGPT':'ChatGPT — языковая модель OpenAI, используемая более чем 100 млн человек ежедневно для написания текстов, кода и анализа данных.',
+  'проект':'Это курсовой проект по ИКТ Университета НАРХОЗ (Алматы, 2026). Авторы — Абдуллаев Амир и Абдумалик Алдияр. Руководитель — Батырхан С.К.',
+  'досуг':'Алгоритмы Netflix и Spotify угадывают предпочтения с точностью до 80%. Midjourney и Suno позволяют создавать искусство и музыку без специального образования.',
+  'экономия':'Перейдите на вкладку «Экономия» — там есть интерактивный калькулятор! В среднем AI экономит 2–5 часов в неделю на типовых задачах: написание текстов, код, переводы и поиск информации.',
+};
+function sendChat(){
+  const input=document.getElementById('chatInput');
+  const msg=input.value.trim();if(!msg)return;
+  appendMsg(msg,'user');input.value='';
+  const chips=document.getElementById('chatChips');
+  if(chips) chips.style.display='none';
+  setTimeout(()=>appendMsg(findAnswer(msg.toLowerCase()),'bot'),500+Math.random()*300);
+}
+function sendChip(btn){
+  appendMsg(btn.textContent.trim(),'user');
+  const chips=document.getElementById('chatChips');
+  if(chips) chips.style.display='none';
+  const msg=btn.textContent.replace(/^[\p{Emoji}\s]+/u,'').trim();
+  setTimeout(()=>appendMsg(findAnswer(msg.toLowerCase()),'bot'),500+Math.random()*300);
+}
+function appendMsg(text,type){
+  const c=document.getElementById('chatMessages');
+  const d=document.createElement('div');d.className='msg '+type;
+  d.innerHTML=`<div class="msg-avatar">${type==='bot'?'🤖':'👤'}</div><div class="msg-bubble">${text}</div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function findAnswer(msg){
+  for(const[key,kws]of Object.entries(chatKW))if(kws.some(kw=>msg.includes(kw)))return chatAns[key];
+  return 'Уточните вопрос — я расскажу об AI в образовании, работе, быту, здоровье или досуге. Также попробуйте AI-агент или калькулятор «Экономия» на соответствующей вкладке.';
+}
+
+// ====================== MUSIC ======================
+const tracks=[
+  {name:'✦ Капли',notes:[880,1046.5,880,783.99,659.25,783.99,880,1046.5,783.99,659.25,587.33,659.25,783.99,880,783.99,659.25],type:'sine',tempo:900,attack:0.01,decay:1.8,ov:0.5,vol:0.09},
+  {name:'〜 Волны',notes:[261.63,293.66,329.63,349.23,392,349.23,329.63,293.66,261.63,246.94,261.63,293.66,329.63,392,440,392],type:'triangle',tempo:2400,attack:0.8,decay:3.2,ov:0.15,vol:0.11},
+  {name:'◉ Космос',notes:[73.42,82.41,98,110,98,82.41,73.42,65.41,82.41,98,110,123.47,110,98,82.41,73.42],type:'sine',tempo:3200,attack:1.2,decay:4.5,ov:0.08,vol:0.14},
+];
+let audioCtx=null,gainNode=null,playing=false,noteTimeout=null,currentTrack=0,noteIdx=0;
+function createAudioCtx(){
+  if(audioCtx)return;
+  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  gainNode=audioCtx.createGain();
+  const vol = (window._savedVolume !== undefined) ? window._savedVolume : parseFloat(document.getElementById('volSlider')?.value || 0.4);
+  gainNode.gain.value = vol;
+  gainNode.connect(audioCtx.destination);
+}
+function playNote(){
+  if(!playing||!audioCtx)return;
+  const tr=tracks[currentTrack];const t=audioCtx.currentTime;
+  const osc=audioCtx.createOscillator();const env=audioCtx.createGain();
+  osc.type=tr.type;osc.frequency.value=tr.notes[noteIdx%tr.notes.length];
+  const osc2=audioCtx.createOscillator();const env2=audioCtx.createGain();
+  osc2.type='sine';osc2.frequency.value=tr.notes[noteIdx%tr.notes.length]*2;
+  env2.gain.setValueAtTime(0,t);env2.gain.linearRampToValueAtTime(tr.vol*tr.ov,t+tr.attack*1.2);env2.gain.exponentialRampToValueAtTime(0.0001,t+tr.decay*1.1);
+  osc2.connect(env2);env2.connect(gainNode);osc2.start(t);osc2.stop(t+tr.decay*1.1);
+  env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(tr.vol,t+tr.attack);env.gain.exponentialRampToValueAtTime(0.0001,t+tr.decay);
+  osc.connect(env);env.connect(gainNode);osc.start(t);osc.stop(t+tr.decay);
+  noteIdx++;noteTimeout=setTimeout(playNote,tr.tempo+Math.random()*400);
+}
+function syncPlayerUI(){
+  const icon=playing?'⏸':'▶';const name=tracks[currentTrack].name;
+  const btn=document.getElementById('musicBtn');if(btn)btn.textContent=icon;
+  const lbl=document.getElementById('trackLabel');if(lbl)lbl.textContent=name;
+}
+function toggleMusic(){createAudioCtx();playing=!playing;syncPlayerUI();if(playing){if(audioCtx.state==='suspended')audioCtx.resume();playNote();}else clearTimeout(noteTimeout);}
+function switchTrack(idx){clearTimeout(noteTimeout);noteIdx=0;currentTrack=(idx+tracks.length)%tracks.length;syncPlayerUI();if(playing)setTimeout(playNote,200);}
+function prevTrack(){switchTrack(currentTrack-1);}
+function nextTrack(){switchTrack(currentTrack+1);}
+function setVolume(v){
+  if(gainNode)gainNode.gain.value=parseFloat(v);
+  try { localStorage.setItem('ai_volume', v); } catch(e){}
+}
+
+// ====================== RESTORE SETTINGS ======================
+(function restoreSettings() {
+  try {
+    const savedTheme = localStorage.getItem('ai_theme');
+    if (savedTheme && ['light','dark','gta'].includes(savedTheme)) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.querySelectorAll('.theme-btn').forEach((b,i) => {
+        b.classList.toggle('active', ['light','dark','gta'][i] === savedTheme);
+      });
+    }
+    const savedLang = localStorage.getItem('ai_lang');
+    if (savedLang && ['ru','kz','en'].includes(savedLang)) {
+      currentLang = savedLang;
+      document.documentElement.lang = savedLang;
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent.toLowerCase() === savedLang);
+      });
+    }
+    const savedVol = localStorage.getItem('ai_volume');
+    if (savedVol !== null) {
+      const v = parseFloat(savedVol);
+      document.querySelectorAll('.vol-slider').forEach(s => s.value = v);
+      window._savedVolume = v;
+    }
+  } catch(e) {}
+})();
+
+applyLang();
+syncMobOpts();
+
+// ====================== HEADER HEIGHT FIX ======================
+function adjustPagePadding() {
+  const h = document.querySelector('header');
+  if (!h) return;
+  const hh = h.offsetHeight;
+  document.querySelectorAll('.page').forEach(p => p.style.paddingTop = hh + 'px');
+  const hero = document.querySelector('.hero');
+  if (hero) hero.style.paddingTop = (hh + 80) + 'px';
+}
+adjustPagePadding();
+window.addEventListener('resize', adjustPagePadding);
+const _hamBtn = document.getElementById('hamBtn');
+if (_hamBtn) {
+  _hamBtn.addEventListener('click', () => setTimeout(adjustPagePadding, 50));
+}
+</script>
+</body>
+</html>
